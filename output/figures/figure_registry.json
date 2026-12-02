@@ -5,7 +5,7 @@
     "label": "fig:active-inference-belief",
     "alt_text": "Three panels for synthetic alignment-frame evidence: the accusative-frame posterior increases, posterior entropy decreases, and per-update free energy varies. A separately labelled running minimum is an envelope, not the measured trajectory.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "100cb93d823109dec5961551e9c38a81269cbc09411119ea6d92e872bbfd369d",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -16,7 +16,7 @@
     "label": "fig:alignment",
     "alt_text": "Three schematic mappings of S, A, and P: nominative-accusative groups S with A; ergative-absolutive groups S with P; tripartite gives each a separate label.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "7e1bf3f2acab351aa738989cd301f46747dae346a5a152c06730d27a489edc55",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -27,7 +27,7 @@
     "label": "fig:case-minimal",
     "alt_text": "Four coloured role nodes, NOM, ACC, INS, and VOC, linked by selected directed generators. Solid green arrows are admitted by the example specification; dashed red arrows illustrate excluded role promotions.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "13a4144f0ffddba2100c74e946721ac4c7915ad58edc8496a85b6089cca2afc0",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -38,7 +38,7 @@
     "label": "fig:case-standard",
     "alt_text": "Eight case-role nodes and hand-authored directed generators, with synthetic weights and separately marked prohibited edges. The graph is a modelling specification, not a grammar inferred from language data.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "d7872c1b5718c85365e68f16e4e5b672d9b066531804562592c3a97860b55d70",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -49,7 +49,7 @@
     "label": "fig:complexity-comparison",
     "alt_text": "Horizontal grouped bars compare total boxes, word boxes, and cups for ten explicitly constructed sentence examples. Row labels identify the example and lexical box contents; counts concern the implemented diagrams.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "e9684d6007c15ff1c17ee4f52d8c4eaaaa619e9fa93b60c29ba3c1373cb10b08",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -60,7 +60,7 @@
     "label": "fig:composition",
     "alt_text": "A triangular path from NOM through ACC to DAT, with a direct solid arrow labelled h equals g composed with f. The direct arrow denotes the composite path.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "16d0f6d783c1479627c3d123d77c85291dd2314bf235562b08d247ad7c389bab",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -71,7 +71,7 @@
     "label": "fig:daif-belief-trajectory",
     "alt_text": "The ordered synthetic evidence updates concentrate posterior mass on NOM. Separate panels show role probabilities, decreasing entropy, and total variation between successive stored beliefs; the first undefined change is displayed as zero.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "78628965f8b59117b68c19e49b2903eb1607d02605b088dc4ecab8bf2d44096c",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -82,7 +82,7 @@
     "label": "fig:daif-erp-predictions",
     "alt_text": "Left: hand-selected role weights versus model prediction errors. Right: negative N400-inspired and positive P600-inspired amplitude proxies by role, explicitly labelled as uncalibrated model units.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "e297dd41fd3d11179ba00ca33a668e78a0f55d5366ea18d9874649f192f69956",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -93,7 +93,7 @@
     "label": "fig:daif-free-energy",
     "alt_text": "Synthetic filter updates show per-update free energy. A companion panel plots KL from the predicted prior and negative expected log likelihood; their plotted sum equals the free-energy trajectory.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "4de27efdcc0e8188bd3f53f133b881fc196e70b8d0544038f83cabb6fe4faaeb",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -104,7 +104,7 @@
     "label": "fig:discocirc-persistence",
     "alt_text": "Three sentence schematics reuse the supplied names Alice and Bob. A lower ribbon tracks Alice through NOM, ACC, NOM and Bob through ACC, NOM, then absence; no inferred coreference or semantic state update is shown.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "167e9a085568b767804d61cfba5b9fc9039f4c4d706405dceffe0f02471c8247",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -115,7 +115,7 @@
     "label": "fig:discopy-discocat",
     "alt_text": "Two native DisCoPy renderings show the tensor of Alice, chases, and Bob before and after attaching noun-type cups; the sentence output wire remains.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "e48b14ea8b8efc944e2f1927079984fdda768d952195c138c85713e384559476",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -126,7 +126,7 @@
     "label": "fig:discourse",
     "alt_text": "Native diagrams for Alice chases Bob and Bob runs appear in parallel. Bob is a repeated lexical label; the combined output is a tensor of sentence outputs.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "8162ca8c733a9fd41f97589981afc6a8e1948417b6b4bcb8b576f3bd76178a08",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -137,7 +137,7 @@
     "label": "fig:discopy-ditransitive",
     "alt_text": "A native typed diagram for Alice gives Bob a book contracts three noun arguments against the verb slots and leaves one sentence wire.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "5dc459ab6b81efbf0bd11dfda123d713eba42c77eed85283117d5fe0742852b1",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -148,7 +148,7 @@
     "label": "fig:multilingual-isomorphism",
     "alt_text": "English, Latin-inspired, and Japanese-inspired lexical substitutions share one normalized transitive diagram template. The displayed order is a template convention, not a verified surface grammar for all three languages.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "71dd236502c47853cdce66c1f557e841c0e5dcb12fe3cd7ec26da4fcd2550e86",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -159,7 +159,7 @@
     "label": "fig:discopy-passive",
     "alt_text": "A native diagram for Bob is chased by Alice uses a separately assigned passive predicate type and two noun cups, leaving sentence output s.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "852682cc2bdc8d9187b989cb2f3c159ee0ef3dceed2ae0cd266a069e48d4ad50",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -170,7 +170,7 @@
     "label": "fig:string-diagram",
     "alt_text": "Intransitive, transitive, and passive typed examples are shown side by side. Arrows separate examples and do not assert a semantics-preserving rewrite between sentences.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "baa4f19156be4b56e20dc8d954aa6199c088e884feaf64349980a93f3fc9d9f6",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -181,7 +181,7 @@
     "label": "fig:discopy-snake",
     "alt_text": "A left cup-cap zigzag, straight identity wire, and right zigzag are equated in the specified rigid diagram calculus.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "7db23a20eaeced5273ee10921490308fe0adfea89af037cc38c0083c3e11dd3f",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -192,7 +192,7 @@
     "label": "fig:three-sentence-discourse",
     "alt_text": "Three independent native diagrams for Alice chases Bob, Bob fears Alice, and Alice smiles are tensored together. Shared names do not constitute a state-update circuit.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "ce3285d25866133537d19bf86be85d402793210e30e515bef85c3fc31a2cbd4a",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -203,7 +203,7 @@
     "label": "fig:discopy-transitive",
     "alt_text": "A larger native pregroup diagram contracts determiners, modifiers, and two noun arguments in the sentence about an agent intercepting a payload. Lexical types are supplied explicitly.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "5151a36b2bc891f34117d35fa746ff8fc0f0ee8b3bfed2466e86798e7dd1c8e0",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -214,7 +214,7 @@
     "label": "fig:native-discourse",
     "alt_text": "Two vertical entity tracks labelled Alice and Bob intersect sentence boxes for chases and runs. Role dots record supplied NOM and ACC assignments across these sentence schematics.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "9894c3e921b76e7bedeea2468120f69e4ddd9262bd12596adcd83c2e4af5366c",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -225,7 +225,7 @@
     "label": "fig:enriched-heatmap",
     "alt_text": "An eight-by-eight heatmap prints hand-selected similarity values between case roles, with unit diagonal. It is labelled a synthetic candidate matrix because some multiplicative composition inequalities fail.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "c525260e75cec7b8237a7e2ca866db7e96b8df7e916570feaa6ab534bd4552e9",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -236,7 +236,7 @@
     "label": "fig:experiment-calibration",
     "alt_text": "Empirical coverage of synthetic discrete outcomes is compared with the exact cumulative probability at each model quantile. A separate error panel shows replicate uncertainty relative to this discrete target; nominal quantile levels are not treated as exact attainable coverage.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "1ec26ebef97bf0a33baac4e70d7c7ff04fc3232a294b40821b4f082c3bcbe142",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -247,7 +247,7 @@
     "label": "fig:experiment-filtering",
     "alt_text": "Synthetic filtering and ablation results across independently seeded replicates. Points summarize replicate outcomes; labelled intervals quantify simulation uncertainty under the supplied model, with no linguistic measurements.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "577c4bd15ea2ee8d1cb9f1a82ab62da07892d7fe072a32a812a1d94cbb3c6cf3",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -258,7 +258,7 @@
     "label": "fig:experiment-sensitivity",
     "alt_text": "Prespecified parameter sweeps show paired changes relative to each declared baseline using common random inputs. Every arm is displayed with pointwise simulation uncertainty; intervals do not correct for simultaneous comparisons.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "bb60a1129ed48e9af0135077b5c6a0896e7870a2118d123d46214c1f878439c3",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -269,7 +269,7 @@
     "label": "fig:fluid-s",
     "alt_text": "A synthetic logistic surface maps hand-selected volition and agentivity coordinates to an ERG-labelled probability. Verb labels are illustrative coordinates; a dashed line marks probability one-half.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "0ccebba09e295316744849651c66585925d3ace65ceed107a969cb821f6435b6",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -280,7 +280,7 @@
     "label": "fig:functor-alignment",
     "alt_text": "Two role-label graphs illustrate nominative-accusative and ergative-absolutive groupings. Dashed correspondence arrows show a chosen relabelling between the expanded diagrams, including merged labels.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "cfce05beae467eede6cbba43bdbc1b1392500d6b3939cc0e151cf17a7ddd6ac5",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -291,7 +291,7 @@
     "label": "fig:monoidal-functor-security",
     "alt_text": "A chosen role map is paired with a yes/no matrix for role separation and edge existence. The title identifies a synthetic policy, not a proof of monoidal functor laws.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "6375a2d4a89cd7de427b5ec2d02016df4a1dd34659b7de6d6e0f7cd8a59e8f5a",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -302,7 +302,7 @@
     "label": "fig:pregroup-unpacking",
     "alt_text": "Four pedagogical panels show lexical types for Alice chases Bob, their tensor product, two noun cups, and a sentence-meaning box with remaining output type s.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "b08215c87d702d57a69ceb230effe84f539fe8b9712b2a0e1a68676fc1fa68a1",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -313,7 +313,7 @@
     "label": "fig:quantum-povm",
     "alt_text": "A bar chart shows Born-rule outcome probabilities for a supplied diagonal density and crisp case projectors. NOM has the largest mass, ACC and DAT share smaller equal masses, and the remaining labels have zero mass.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "444ad5a970e075ba4ff56e7e1a93b54a4a22f4bc94c0677e56deed55faf3a0dd",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -324,7 +324,7 @@
     "label": "fig:security-violations",
     "alt_text": "Two supplied-label data-flow examples compare an admitted trace with an attempted webpage-to-tool authority promotion. PASS and FAIL refer to the example policy; the hand-selected score is explicitly not runtime enforcement.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "c3c60ec3f6072c466b8e83dc6dbb8950c670f411a99197c4f9ebccb5a6646903",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -335,7 +335,7 @@
     "label": "fig:snake-unpacking",
     "alt_text": "A pedagogical cup-cap zigzag is paired with a straight identity wire and the two typed duality identities. The equality applies inside the specified categorical calculus.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "e9d75be76bce8bbd38161ab3238c02840178d5219836876a44f2041a6b9b0067",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -346,7 +346,7 @@
     "label": "fig:native-discocat",
     "alt_text": "A native schematic places Alice, Bob, and chases in separate boxes. Noun and sentence wires and dashed role connections illustrate supplied metadata rather than an executable cup reduction.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "1a4892a68c3b2331fb29bc28ad95eeb9024dc34197bd2b2a930b0478b113b611",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"
@@ -357,7 +357,7 @@
     "label": "fig:syntactic-panel",
     "alt_text": "Eight hand-authored dependency-style sketches cover intransitive, transitive, ditransitive, passive, schematic ergative, benefactive, relative-clause, and causative constructions. The last two explicitly state that no formal derivation is supplied.",
     "generated_by": "scripts/generate_diagrams.py",
-    "generator_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+    "generator_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
     "environment_fingerprint": "847c1708218799eb7cc8c36e1d023175d53e12699c10149f66037f0f43cde4bb",
     "sha256": "2c6cf0fe6332048c3b04280e074c6c4b71f384bd3cb053a7b598a81c64998d8f",
     "provenance": "synthetic input or explicitly constructed diagram; see source and manuscript caption"

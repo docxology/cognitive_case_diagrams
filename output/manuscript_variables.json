@@ -31,11 +31,11 @@
     "docs/manuscript/config.yaml": "d7c82af537c6906b0cc1255397852aab32468c83ad18ddab3b4104a39bfeb15c",
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
-    "output/experiments/results.json": "bf00a271f1bdee3a8ad66004d5776dfc8faf34ba068bd64abaeb18fb65650610",
-    "output/figures/figure_registry.json": "b0a64ae8ee65be416b963939031d8c12ee8a4c16db7cafa9cc40992d825f8474",
-    "output/reports/quality_receipt.json": "0efcbabd231487fbe480f2b184ceb84ed9cc1ebe0fb4db74b32e0dfbcf6ff1c7"
+    "output/experiments/results.json": "5131740243f3360201f0dcff36ea8731b8244197735b106a060ecfc380d92d8a",
+    "output/figures/figure_registry.json": "f15f1ecb1b5eb6f2e294d802a1a532b04edaa718f40b75033d504c488825322b",
+    "output/reports/quality_receipt.json": "0a0b3808038d0deebf4b9a6b7f44039ca06208913d3932ae4ecf3b8cef9ca416"
   },
-  "quality_input_fingerprint": "3afcfc4e59da26ae781f4583d2bdadb8066fb2fb53cfa0851bee099fcee2ac0f",
+  "quality_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -144,7 +144,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_covered",
         "unit": "count"
       },
-      "value": "7099"
+      "value": "7117"
     },
     "coverage_lines_total": {
       "spec": {
@@ -156,7 +156,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_total",
         "unit": "count"
       },
-      "value": "7559"
+      "value": "7577"
     },
     "coverage_percent": {
       "spec": {
@@ -168,7 +168,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_percent",
         "unit": "percent"
       },
-      "value": "92.43"
+      "value": "92.45"
     },
     "daif_assignment_iterations": {
       "spec": {
@@ -900,7 +900,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "6.78033e-17"
+      "value": "6.50894e-17"
     },
     "exp_projection_mean_exactness_residual_mean_ci95_high": {
       "spec": {
@@ -912,7 +912,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "7.45174e-17"
+      "value": "7.14751e-17"
     },
     "exp_projection_mean_exactness_residual_mean_ci95_low": {
       "spec": {
@@ -924,7 +924,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "6.10892e-17"
+      "value": "5.87037e-17"
     },
     "exp_projection_refinement_paired_diff_mean": {
       "spec": {
@@ -936,7 +936,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-1.22515e-17"
+      "value": "-9.29534e-18"
     },
     "exp_projection_refinement_paired_diff_mean_ci95_high": {
       "spec": {
@@ -948,7 +948,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-4.88061e-18"
+      "value": "-2.26685e-18"
     },
     "exp_projection_refinement_paired_diff_mean_ci95_low": {
       "spec": {
@@ -960,7 +960,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-1.96224e-17"
+      "value": "-1.63238e-17"
     },
     "exp_quantile_bruteforce_w1_crossing_residual_max": {
       "spec": {
@@ -1428,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "3afcfc4e59da"
+      "value": "9d1e4a18e6eb"
     },
     "quality_receipt_generated_at": {
       "spec": {
@@ -1440,7 +1440,7 @@
         "source": "src.release_validation.validate_quality_receipt -> generated_at",
         "unit": "timestamp"
       },
-      "value": "2026-12-02T12:11:18.430935+00:00"
+      "value": "2026-12-02T18:32:20.523516+00:00"
     },
     "quantum_acc_probability": {
       "spec": {
@@ -1608,7 +1608,7 @@
         "source": "src.generate_manuscript_metrics._count_collected_tests",
         "unit": "count"
       },
-      "value": "1910"
+      "value": "1913"
     },
     "total_test_files": {
       "spec": {
@@ -1656,7 +1656,7 @@
         "source": "src.release_validation.validate_quality_receipt -> pytest_passed",
         "unit": "count"
       },
-      "value": "1910"
+      "value": "1913"
     },
     "total_tests_skipped": {
       "spec": {

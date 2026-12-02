@@ -186,3 +186,42 @@ def test_cli_reports_unexpected_oserror_as_concise_failure() -> None:
     assert result.returncode == 1, result.stdout + result.stderr
     assert "web correction failed" in result.stderr
     assert result.stdout == ""
+
+
+def _font_config(*, tagged: bool = True) -> str:
+    marker = " data-template-mathjax-config" if tagged else ""
+    root = "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0"
+    return (
+        f"<script{marker}>\n"
+        "window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {\n"
+        f'  fontURL: "{root}/chtml/woff2",\n'
+        f'  dynamicPrefix: "{root}/chtml/dynamic"\n'
+        "});\n</script>"
+    )
+
+
+def test_pinned_mathjax_component_alias_and_idempotence() -> None:
+    page = _marked(realistic_page("MathJax")).replace("</head>", _font_config() + "\n</head>")
+    updated, action = correct_text(page)
+    assert action == "corrected MathJax font loader"
+    assert '"mathjax-newcm": "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0"' in updated
+    assert 'dynamicPrefix: "[mathjax-newcm]/chtml/dynamic"' in updated
+    assert updated.partition("</head>")[2] == page.partition("</head>")[2]
+    assert correct_text(updated) == (updated, "conforming (no change)")
+
+
+def test_untagged_mathjax_config_is_preserved() -> None:
+    page = _marked(realistic_page("Custom")).replace("</head>", _font_config(tagged=False) + "\n</head>")
+    assert correct_text(page) == (page, "conforming (no change)")
+
+
+def test_unterminated_mathjax_config_rejects_batch_without_writes(tmp_path: Path) -> None:
+    good = realistic_page("Good").replace("</head>", _font_config() + "\n</head>")
+    first = tmp_path / "a-first.html"
+    first.write_text(good, encoding="utf-8")
+    second = tmp_path / "b-second.html"
+    second.write_text(good.replace("</script>", ""), encoding="utf-8")
+    before = _sha(tmp_path)
+    with pytest.raises(WebCorrectionError, match="MathJax configuration is not terminated"):
+        correct_web_directory(tmp_path)
+    assert _sha(tmp_path) == before

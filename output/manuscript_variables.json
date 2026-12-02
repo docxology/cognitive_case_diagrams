@@ -27,16 +27,15 @@
     "docs/manuscript/11b_notation.md": "67e52652d6ce1e9e34b6e6fa570ab2817be69350075e4338315cd5b3bad1f569",
     "docs/manuscript/11c_automated_test_inventory.md": "e5380601e2d804580e6ee6a6d59fbf11f22d50499be491e0a3e1f46c61881cbc",
     "docs/manuscript/AGENTS.md": "4405e5e1b2aa0eaeeba282dd4cd09a0742b4697e240037560f6c64d401808cb1",
-    "docs/manuscript/MANUSCRIPT_STATUS.md": "8d02dbc2e59c2d75903e45c7032b7be3a7f5394f63d164c4cea79262a22322a6",
-    "docs/manuscript/README.md": "78bce25fbf98af2bc71e79e53ca1950f3ce5b85fca8d5ac9ebf334bc146a645b",
+    "docs/manuscript/README.md": "183f08bf2d6ecca919d861e28c4e0c1ecf75318c7aeba87349584b230be4033a",
     "docs/manuscript/config.yaml": "d7c82af537c6906b0cc1255397852aab32468c83ad18ddab3b4104a39bfeb15c",
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
-    "output/experiments/results.json": "bf00a271f1bdee3a8ad66004d5776dfc8faf34ba068bd64abaeb18fb65650610",
-    "output/figures/figure_registry.json": "8f90341e3fa276efec7ade544bfec38e551d4a0444e1d1df4642a97a1f69a604",
-    "output/reports/quality_receipt.json": "3ad80121f929dddfec90b8584d788ed646fa486d8d5a8e7fe759cc64ee7da382"
+    "output/experiments/results.json": "5131740243f3360201f0dcff36ea8731b8244197735b106a060ecfc380d92d8a",
+    "output/figures/figure_registry.json": "f15f1ecb1b5eb6f2e294d802a1a532b04edaa718f40b75033d504c488825322b",
+    "output/reports/quality_receipt.json": "0a0b3808038d0deebf4b9a6b7f44039ca06208913d3932ae4ecf3b8cef9ca416"
   },
-  "quality_input_fingerprint": "8de4888aeea5ab227c719adc12bf6d28c97463c91f6cb3b2e84fc18e4ed4962c",
+  "quality_input_fingerprint": "9d1e4a18e6eb2c5cef4f0539b47f88d7542fe969461c139b25470dd08eb7de48",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -145,7 +144,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_covered",
         "unit": "count"
       },
-      "value": "7099"
+      "value": "7117"
     },
     "coverage_lines_total": {
       "spec": {
@@ -157,7 +156,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_total",
         "unit": "count"
       },
-      "value": "7559"
+      "value": "7577"
     },
     "coverage_percent": {
       "spec": {
@@ -169,7 +168,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_percent",
         "unit": "percent"
       },
-      "value": "92.43"
+      "value": "92.45"
     },
     "daif_assignment_iterations": {
       "spec": {
@@ -901,7 +900,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "6.78033e-17"
+      "value": "6.50894e-17"
     },
     "exp_projection_mean_exactness_residual_mean_ci95_high": {
       "spec": {
@@ -913,7 +912,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "7.45174e-17"
+      "value": "7.14751e-17"
     },
     "exp_projection_mean_exactness_residual_mean_ci95_low": {
       "spec": {
@@ -925,7 +924,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "6.10892e-17"
+      "value": "5.87037e-17"
     },
     "exp_projection_refinement_paired_diff_mean": {
       "spec": {
@@ -937,7 +936,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-1.22515e-17"
+      "value": "-9.29534e-18"
     },
     "exp_projection_refinement_paired_diff_mean_ci95_high": {
       "spec": {
@@ -949,7 +948,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-4.88061e-18"
+      "value": "-2.26685e-18"
     },
     "exp_projection_refinement_paired_diff_mean_ci95_low": {
       "spec": {
@@ -961,7 +960,7 @@
         "source": "src.experiments.runner via output/experiments/results.json",
         "unit": "dimensionless"
       },
-      "value": "-1.96224e-17"
+      "value": "-1.63238e-17"
     },
     "exp_quantile_bruteforce_w1_crossing_residual_max": {
       "spec": {
@@ -1429,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "8de4888aeea5"
+      "value": "9d1e4a18e6eb"
     },
     "quality_receipt_generated_at": {
       "spec": {
@@ -1441,7 +1440,7 @@
         "source": "src.release_validation.validate_quality_receipt -> generated_at",
         "unit": "timestamp"
       },
-      "value": "2026-11-11T12:31:30.510898+00:00"
+      "value": "2026-12-02T18:32:20.523516+00:00"
     },
     "quantum_acc_probability": {
       "spec": {
@@ -1609,7 +1608,7 @@
         "source": "src.generate_manuscript_metrics._count_collected_tests",
         "unit": "count"
       },
-      "value": "1910"
+      "value": "1913"
     },
     "total_test_files": {
       "spec": {
@@ -1657,7 +1656,7 @@
         "source": "src.release_validation.validate_quality_receipt -> pytest_passed",
         "unit": "count"
       },
-      "value": "1910"
+      "value": "1913"
     },
     "total_tests_skipped": {
       "spec": {

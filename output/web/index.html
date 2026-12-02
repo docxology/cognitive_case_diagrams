@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <title>Cognitive Diagrams: Reviewing Categorical Accounts of
@@ -37,27 +37,6 @@ Linguistic Case</title>
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -165,6 +144,12 @@ Linguistic Case</title>
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -265,12 +250,36 @@ Linguistic Case</title>
     }
     div.csl-indent {
       margin-left: 2em;
+    }@media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
     }  </style>
   <script data-template-mathjax-config>
 window.MathJax = window.MathJax || {};
+window.MathJax.loader = window.MathJax.loader || {};
+window.MathJax.loader.paths = Object.assign({}, window.MathJax.loader.paths, {
+  "mathjax-newcm": "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0"
+});
 window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
   fontURL: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/woff2",
-  dynamicPrefix: "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0/chtml/dynamic"
+  dynamicPrefix: "[mathjax-newcm]/chtml/dynamic"
 });
 var templateMathOutput = window.MathJax.output || {};
 window.MathJax.output = Object.assign({}, templateMathOutput, {
@@ -279,6 +288,69 @@ window.MathJax.output = Object.assign({}, templateMathOutput, {
     inline: false,
     width: "100%",
     lineleading: 0.5
+  })
+});
+var templateMathOptions = window.MathJax.options || {};
+window.MathJax.options = Object.assign({}, templateMathOptions, {
+  renderActions: Object.assign({}, templateMathOptions.renderActions, {
+    // Use the documented find action/MathItem extension point. MathJax 4.0.0's
+    // default finder spreads every DOM text run into push() arguments, exceeding
+    // the browser argument stack on large books even with very little math.
+    find: [10, function (doc) {
+      if (doc.processed.isSet("findMath")) return;
+      var adaptor = doc.adaptor;
+      adaptor.document = doc.document;
+      var containers = adaptor.getElements(
+        doc.options.elements || [adaptor.body(doc.document)], doc.document
+      );
+      // Retain the pinned HTMLDocument.findPosition source offsets/order
+      // (MathJax-src 4.0.0, ts/handlers/html/HTMLDocument.ts, Apache-2.0).
+      function position(nodes, item, location, delim) {
+        var parts = nodes[item.n];
+        var index = location.n;
+        var order = item.n;
+        var increment = 1 / (parts.length || 1);
+        for (var part of parts) {
+          if (index <= part[1] && adaptor.kind(part[0]) === "#text") {
+            return {i: order, node: part[0], n: Math.max(index, 0), delim: delim};
+          }
+          index -= part[1];
+          order += increment;
+        }
+        return {node: null, n: 0, delim: delim};
+      }
+      for (var jax of doc.inputJax) {
+        var list = new doc.options.MathList();
+        if (jax.processStrings) {
+          var strings = [];
+          var nodes = [];
+          for (var container of containers) {
+            var found = doc.domStrings.find(container);
+            // Append individually: neither DOM size nor expression count becomes
+            // a function argument count. Keep the scanner's complete run mapping.
+            for (var string of found[0]) strings.push(string);
+            for (var nodeList of found[1]) nodes.push(nodeList);
+          }
+          for (var item of jax.findMath(strings)) {
+            list.push(new doc.options.MathItem(
+              item.math, jax, item.display,
+              position(nodes, item, item.start, item.open),
+              position(nodes, item, item.end, item.close)
+            ));
+          }
+        } else {
+          for (var container of containers) {
+            for (var item of jax.findMath(container)) {
+              list.push(new doc.options.MathItem(
+                item.math, jax, item.display, item.start, item.end
+              ));
+            }
+          }
+        }
+        doc.math.merge(list);
+      }
+      doc.processed.set("findMath");
+    }, "", false]
   })
 });
 window.normalizeTemplateMathJaxAria = function () {
@@ -959,9 +1031,9 @@ constructions and their limits. We distinguish generated derivations
 from illustrative drawings, finite score distributions from Bellman
 return distributions, presentation statistics from topos invariants, and
 model-unit prediction errors from physiological measurements. The
-accompanying suite collects 1910 tests across 94 files; that is a
+accompanying suite collects 1913 tests across 94 files; that is a
 collection count, and a separate source-bound quality receipt records
-1910 passing tests with 92.43% line-and-branch coverage (Appendix C).
+1913 passing tests with 92.45% line-and-branch coverage (Appendix C).
 The figure pipeline produces 33 figures from source. All numerical
 illustrations use synthetic inputs; no corpus study, participant
 experiment, EEG fit, quantum-hardware run, or deployed-agent security
@@ -2216,8 +2288,8 @@ identities</h2>
 <p>The C51-style projection must conserve total mass and preserve the
 mean of clipped samples. Across seeded replicates and configured atom
 counts, the maximum mass residual is 2.22045e-16, the mean
-mean-exactness residual is 6.78033e-17 with interval [6.10892e-17,
-7.45174e-17], and the largest such residual is 3.33067e-16. The
+mean-exactness residual is 6.50894e-17 with interval [5.87037e-17,
+7.14751e-17], and the largest such residual is 3.33067e-16. The
 Wasserstein reconstruction satisfies its self-distance identity to at
 most 0. The pairwise Huber update agrees with its finite-difference
 numerical gradient characterization to at most 8.15287e-11; this is a
@@ -2861,12 +2933,12 @@ population.</p>
 class="header-section-number">25</span> Appendix C: Reproduction and
 Verification Scope</h1>
 <p>Two different counts matter and must not be conflated. The suite
-<em>collects</em> 1910 tests in 94 files across 12 source subpackages; a
+<em>collects</em> 1913 tests in 94 files across 12 source subpackages; a
 collection count alone certifies nothing. A passing run is certified
-only by the source-bound quality receipt, which records 1910 passed, 0
-failed, and 0 skipped tests with 7099 of 7559 statements covered (92.43%
+only by the source-bound quality receipt, which records 1913 passed, 0
+failed, and 0 skipped tests with 7117 of 7577 statements covered (92.45%
 combined). The receipt binds that evidence to source fingerprint
-8de4888aeea5 and was recorded at 2026-11-11T12:31:30.510898+00:00; a
+9d1e4a18e6eb and was recorded at 2026-12-02T18:32:20.523516+00:00; a
 receipt whose fingerprint no longer matches the tree is rejected. The
 metrics writer records installed NumPy 2.5.4 and DisCoPy 1.2.2.</p>
 <p>The suite covers role-graph construction; sampled endpoint and weight
@@ -2936,7 +3008,7 @@ href="https://www.glass-bead.org/article/the-theory-of-topos-theoretic-bridges-a
 <div id="ref-caramello2018theories" class="csl-entry" role="listitem">
 Caramello, Olivia. 2018. <em>Theories, Sites, Toposes: Relating and
 Studying Mathematical Theories through Topos-Theoretic
-<span>“Bridges”</span></em>. Oxford University Press. <a
+<span>“Bridges.”</span></em> Oxford University Press. <a
 href="https://doi.org/10.1093/oso/9780198758914.001.0001">https://doi.org/10.1093/oso/9780198758914.001.0001</a>.
 </div>
 <div id="ref-coecke2010mathematical" class="csl-entry" role="listitem">

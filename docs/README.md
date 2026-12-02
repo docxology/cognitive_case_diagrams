@@ -3,7 +3,7 @@
 Start with [project README](../README.md), [method contracts](method_contracts.md), and the [claim ledger](claim_ledger.md). Version and publication identity come from canonical configuration and generated citation metadata; all implemented numerical studies use synthetic inputs.
 
 - [Quickstart](quickstart_tutorial.md) for installation and synthetic examples.
-- [Reproduction guide](reproduction.md) for the local build and pinned PDF and HTML validation.
+- [Reproduction guide](reproduction.md) for the local build and pinned PDF, HTML, and EPUB validation.
 - [Architecture](architecture_overview.md): actual source-to-artifact flow.
 - [API index](api_reference.md) and [module guides](modules/README.md): source entry points.
 - [Theory map](theory_implementation_map.md): what each package does and does not establish.

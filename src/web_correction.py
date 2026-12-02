@@ -22,6 +22,9 @@ Batch semantics (fail-closed, per the acceptance contract):
 - three consecutive runs are byte-identical, including across the
   replacement path.
 
+The corrector also restores the pinned MathJax 4.0.0 dynamic font component's
+loader name so its version check recognizes the component.
+
 The corrector is part of the documented render sequence: it runs after the
 render stage and before validation/browser checks, and every re-render
 removes the marker so the correction must be re-run. Any later HTML
@@ -38,6 +41,24 @@ STYLE_CLOSE = "</style>"
 HEAD_OPEN = "<head>"
 HEAD_CLOSE = "</head>"
 
+_MATHJAX_CONFIG_OPEN = "<script data-template-mathjax-config>"
+_MATHJAX_FONT_ROOT = "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.0.0"
+_MATHJAX_CHTML_START = "window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {"
+_MATHJAX_FONT_CONFIG = (
+    f'{_MATHJAX_CHTML_START}\n'
+    f'  fontURL: "{_MATHJAX_FONT_ROOT}/chtml/woff2",\n'
+    f'  dynamicPrefix: "{_MATHJAX_FONT_ROOT}/chtml/dynamic"'
+)
+_MATHJAX_FONT_CONFIG_CORRECTED = (
+    "window.MathJax.loader = window.MathJax.loader || {};\n"
+    "window.MathJax.loader.paths = Object.assign({}, window.MathJax.loader.paths, {\n"
+    f'  "mathjax-newcm": "{_MATHJAX_FONT_ROOT}"\n'
+    "});\n"
+    f'{_MATHJAX_CHTML_START}\n'
+    f'  fontURL: "{_MATHJAX_FONT_ROOT}/chtml/woff2",\n'
+    '  dynamicPrefix: "[mathjax-newcm]/chtml/dynamic"'
+)
+
 PAYLOAD = (
     '<style id="ccd-web-overrides">\n'
     "/* pandoc 3.11 `.sourceCode{background-color:transparent;overflow:visible}` (0,1,0)\n"
@@ -50,6 +71,7 @@ PAYLOAD = (
     "</style>"
 )
 
+ACTION_MATHJAX = "corrected MathJax font loader"
 ACTION_CONFORMING = "conforming (no change)"
 ACTION_INJECTED = "injected override block"
 ACTION_REPLACED_STALE = "replaced stale marker block"
@@ -103,12 +125,24 @@ def _assemble(prefix: str, tail: str) -> str:
 def correct_text(text: str) -> tuple[str, str]:
     """Correct one document; return (corrected bytes, recorded action)."""
     head_close = _head_close_index(text)
+    config_begin = text.find(_MATHJAX_CONFIG_OPEN, 0, head_close)
+    mathjax_corrected = False
+    if config_begin != -1:
+        config_end = text.find("</script>", config_begin, head_close)
+        if config_end == -1:
+            raise WebCorrectionError("MathJax configuration is not terminated by </script>")
+        config = text[config_begin:config_end]
+        corrected_config = config.replace(_MATHJAX_FONT_CONFIG, _MATHJAX_FONT_CONFIG_CORRECTED, 1)
+        if corrected_config != config:
+            text = text[:config_begin] + corrected_config + text[config_end:]
+            head_close += len(corrected_config) - len(config)
+            mathjax_corrected = True
     spans = _marker_spans(text)
     if not spans:
         return _assemble(text[:head_close], text[head_close:]), ACTION_INJECTED
     conforming = len(spans) == 1 and text[spans[0][0]:spans[0][1]] == PAYLOAD
     if conforming:
-        return text, ACTION_CONFORMING
+        return text, ACTION_MATHJAX if mathjax_corrected else ACTION_CONFORMING
     action = (
         ACTION_REPLACED_DUPLICATES if len(spans) > 1 else ACTION_REPLACED_STALE
     )

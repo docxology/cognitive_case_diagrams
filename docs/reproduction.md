@@ -54,9 +54,15 @@ uv run --locked --python 3.14 python scripts/correct_web.py
 uv run --locked python scripts/pipeline/stage_04_validate.py --project working/cognitive_case_diagrams
 ```
 
-The combined outputs are `output/pdf/cognitive_case_diagrams_combined.pdf`
-and `output/web/index.html` inside the project. Template writes validation
-and provenance reports under `output/reports/`. Check the paper's section
-order, resolved citations, and [figure index](manuscript_figure_index.md).
+The pinned build writes three configured outputs in the project checkout.
+
+- PDF at `output/pdf/cognitive_case_diagrams_combined.pdf`
+- HTML at `output/web/index.html`
+- EPUB at `output/epub/cognitive_case_diagrams_combined.epub`
+
+Check the section order, resolved citations, and [figure index](manuscript_figure_index.md)
+in each edition. In EPUB, also check that the reading order follows the
+manuscript and that local references and images resolve. Template writes
+validation and provenance reports under `output/reports/`.
 The [release workflow](release_workflow.md) describes the additional visual
 and browser observations required for a release review.

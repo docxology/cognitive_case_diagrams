@@ -9,8 +9,9 @@
 
 An executable review of case-role graphs, compositional grammar, synthetic uncertainty, and measurement models. Release identity comes from [package configuration](pyproject.toml), [manuscript configuration](docs/manuscript/config.yaml), and generated [citation metadata](CITATION.cff). The code provides explicit examples; it does not implement a complete linguistic parser, general topos bridge, full distributional active-inference learner, EEG model, or operational security system.
 
-Start with the [documentation index](docs/README.md) for setup, API and
-method contracts, and the [canonical manuscript](docs/manuscript/README.md).
+Start with the [documentation index](docs/README.md) for setup and method
+contracts, the [interface guide](docs/api/README.md) for Python and commands,
+and the [canonical manuscript](docs/manuscript/README.md) for the paper.
 The [reproduction guide](docs/reproduction.md) builds synthetic evidence,
 figures, and the paper from a clean checkout.
 

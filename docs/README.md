@@ -5,7 +5,8 @@ Start with [project README](../README.md), [method contracts](method_contracts.m
 - [Quickstart](quickstart_tutorial.md) for installation and synthetic examples.
 - [Reproduction guide](reproduction.md) for the local build and pinned PDF, HTML, and EPUB validation.
 - [Architecture](architecture_overview.md): actual source-to-artifact flow.
-- [API index](api_reference.md) and [module guides](modules/README.md): source entry points.
+- [Interface guide](api/README.md), [source index](api_reference.md), and
+  [module guides](modules/README.md): Python, commands, and integration.
 - [Theory map](theory_implementation_map.md): what each package does and does not establish.
 - [Glossary](glossary.md) and [literature guide](literature_guide.md): terminology and primary-source provenance.
 - [Figure index](manuscript_figure_index.md): all manuscript image references.

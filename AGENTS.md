@@ -1,6 +1,6 @@
 # Agent guidance: cognitive_case_diagrams
 
-Read [README.md](README.md), [method contracts](docs/method_contracts.md), and the relevant folder's `AGENTS.md` before editing. Parent workspace policy applies: this ongoing checkout is local-only; do not commit, force-add, publish, or change symlinks without explicit applicable owner instruction.
+Read [README.md](README.md), [method contracts](docs/method_contracts.md), [interface guide](docs/api/README.md), and the relevant folder's `AGENTS.md` before editing. Parent workspace policy applies: this ongoing checkout is local-only; do not commit, force-add, publish, or change symlinks without explicit applicable owner instruction.
 
 ## Sources and derived artifacts
 

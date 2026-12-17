@@ -23,7 +23,10 @@ uv run --locked --python 3.14 python scripts/validate_project.py
 The quality gate records lint, type, and test results. Experiments use declared
 synthetic inputs and fixed seeds. The diagram index ties each reference to
 the plot and the corresponding authored alt text. The artifact validator checks
-hydration, figure files, bibliography, labels, and checksums.
+hydration, figure files, bibliography, labels, and checksums. The quality
+fingerprint includes documentation files, so regenerate the receipt for the
+exact checkout. The authored manuscript uses project-root figure paths and
+variables. Check them after hydration and alongside the [figure index](manuscript_figure_index.md).
 
 ## Render with pinned Template
 

@@ -6,7 +6,8 @@ Synthetic fixture writers feed plotting functions. Domain scripts invoke those w
 
 Canonical sources are source code, tests, manuscript chapters, bibliography, and configuration. Outputs are derived and must be regenerated after a relevant source change. A passing structural artifact gate is distinct from a successful renderer and a visual PDF review.
 
-See [API index](api_reference.md), [extension guide](extension_guide.md), and [method contracts](method_contracts.md).
+See the [interface guide](api/README.md), [source index](api_reference.md),
+[extension guide](extension_guide.md), and [method contracts](method_contracts.md).
 
 ## Package map
 

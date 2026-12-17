@@ -1,5 +1,9 @@
 # API index
 
+Use the [interface guide](api/README.md) for installed commands, adapters,
+and workflow boundaries. The [experiment and aggregation index](api/experimental.md)
+covers those subpackage exports.
+
 Source signatures and local package guides are authoritative. This inventory lists public definitions, not a promise that every legacy name implements its namesake theory. See [method contracts](method_contracts.md). Each package's boundary paragraph lives canonically in its [module guide](modules/README.md); the sections below link to it instead of copying it.
 
 ## case_systems
@@ -22,7 +26,7 @@ Boundary statement: see the [module guide](modules/diagrams.md) (canonical).
 | [complexity_examples.py](../src/diagrams/complexity_examples.py) | `build_complexity_examples` |
 | [complexity_metrics.py](../src/diagrams/complexity_metrics.py) | `DiagramMetrics`, `count_boxes`, `count_words`, `count_cups`, `count_caps`, `diagram_depth`, `diagram_width`, `compute_normal_form`, `is_in_normal_form`, `diagrams_equal`, `analyze_diagram`, `syntactic_complexity_score`, `compare_diagrams`, `MagnitudeHomologyMetrics`, `compute_pqc_decoherence_proxy` |
 | [ditransitive.py](../src/diagrams/ditransitive.py) | `DitransitiveSentence`, `create_ditransitive`, `create_discopy_ditransitive` |
-| [string_diagram.py](../src/diagrams/string_diagram.py) | `AtomicType`, `Wire`, `Box`, `Sentence`, `Discourse`, `create_discopy_transitive`, `create_discopy_complex_transitive`, `create_discopy_intransitive`, `create_discopy_passive`, `create_discopy_snake_equation`, `create_discopy_composition`, `create_discopy_multilingual`, `create_word_diagram_transitive`, `create_word_diagram_intransitive`, `create_swap_passive`, `create_word_diagram_ditransitive`, `create_tensor_semantics` |
+| [string_diagram.py](../src/diagrams/string_diagram.py) | `AtomicType`, `N`, `S`, `Wire`, `Box`, `Sentence`, `Discourse`, `create_discopy_transitive`, `create_discopy_complex_transitive`, `create_discopy_intransitive`, `create_discopy_passive`, `create_discopy_snake_equation`, `create_discopy_composition`, `create_discopy_multilingual`, `create_word_diagram_transitive`, `create_word_diagram_intransitive`, `create_swap_passive`, `create_word_diagram_ditransitive`, `create_tensor_semantics` |
 
 ## enriched_cat
 
@@ -30,7 +34,7 @@ Boundary statement: see the [module guide](modules/enriched_cat.md) (canonical).
 
 | Module | Definitions |
 | :--- | :--- |
-| [enriched.py](../src/enriched_cat/enriched.py) | `EnrichedCategory`, `standard_enriched_category` |
+| [enriched.py](../src/enriched_cat/enriched.py) | `EnrichedCategory`, `standard_enriched_category`, `STANDARD_PROXIMITY_MATRIX`, `STANDARD_ROLES` |
 
 ## topos_theory
 
@@ -61,12 +65,15 @@ Boundary statement: see the [module guide](modules/daif.md) (canonical).
 | Module | Definitions |
 | :--- | :--- |
 | [core.py](../src/daif/core.py) | `push_forward_return`, `distributional_bellman_operator`, `categorical_return_distribution` |
-| [inference.py](../src/daif/inference.py) | `distributional_case_assignment`, `variational_message_passing`, `bethe_free_energy`, `expected_information_gain` |
-| [metrics.py](../src/daif/metrics.py) | `convergence_diagnostics`, `distributional_kl`, `quantile_coverage`, `return_distribution_entropy` |
+| [inference.py](../src/daif/inference.py) | `distributional_case_assignment`, `variational_message_passing`, `bethe_free_energy`, `factor_consistency_score`, `expected_information_gain` |
+| [metrics.py](../src/daif/metrics.py) | `convergence_diagnostics`, `distributional_kl`, `quantile_coverage`, `quantile_atom_gap`, `return_distribution_entropy` |
 | [policy.py](../src/daif/policy.py) | `G_policy`, `softmax_policy_selection`, `distributional_epistemic_value` |
 | [prediction.py](../src/daif/prediction.py) | `distributional_prediction_error`, `wasserstein_prediction_error`, `n400_from_return_distribution`, `p600_from_precision_update`, `erp_amplitude_profile` |
 | [quantile.py](../src/daif/quantile.py) | `quantile_td_update`, `implicit_quantile_network_update`, `wasserstein_return_distance` |
 | [types.py](../src/daif/types.py) | `DistributionalReturn`, `DAIFResult`, `ERPProfile` |
+
+`factor_consistency_score` is the alias for the legacy
+`bethe_free_energy` name. See [scope of the score](modules/daif.md).
 
 ## quantum
 
@@ -104,7 +111,7 @@ Boundary statement: see the [module guide](modules/visualization.md) (canonical)
 | [quantum_plots.py](../src/visualization/quantum_plots.py) | `plot_povm_probabilities` |
 | [security_plots.py](../src/visualization/security_plots.py) | `plot_type_violations`, `plot_case_interaction_graph`, `plot_monoidal_functor_security` |
 | [string_diagrams.py](../src/visualization/string_diagrams.py) | `render_discocat_sentence`, `render_discourse_diagram`, `render_discocirc_discourse`, `render_three_sentence_discourse` |
-| [styles.py](../src/visualization/styles.py) | `mathtext_safe_arrows` |
+| [styles.py](../src/visualization/styles.py) | `CASE_COLORS`, `FONT_SIZE_FLOOR`, `mathtext_safe_arrows` |
 | [syntactic_sentence_diagrams.py](../src/visualization/syntactic_sentence_diagrams.py) | `render_syntactic_panel` |
 
 ## Manuscript helpers

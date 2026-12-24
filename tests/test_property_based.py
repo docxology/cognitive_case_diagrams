@@ -259,7 +259,7 @@ class TestDaifProperties:
         """DPE-scalar is a positive weight times −log q, hence ≥ 0."""
         probabilities = np.asarray(raw) / np.sum(raw)
         belief = CaseDiagramBelief(
-            roles=[CaseRole.NOM] * len(probabilities),
+            roles=list(CaseRole)[:len(probabilities)],
             probabilities=probabilities,
         )
         dpe = distributional_prediction_error(belief, 0, enriched_weight=0.7)

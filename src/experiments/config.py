@@ -5,7 +5,9 @@ confidence-level decisions for ``run_experiments``. Every field is validated
 eagerly: ``from_dict`` never returns a partially valid config, unknown or
 misspelled keys are rejected so silent defaults cannot mask an intended
 setting, and every numeric field carries a resource cap so a public caller
-cannot request an unbounded run.
+cannot request an unbounded run. Because independent per-field caps still
+admit unbounded products, ``validate`` also enforces an aggregate work budget
+over the enabled sections (see ``_MAX_WORK_UNITS``).
 
 All canonical inputs are synthetic. No empirical dataset, human measurement,
 or p-value enters through this module.
@@ -43,6 +45,12 @@ _MAX_LIST_ENTRIES = 64
 _MAX_BIN_ENTRIES = 64
 _MAX_MECHANISMS = 256
 _MAX_PARAPHRASES = 64
+# Aggregate ceiling on estimated per-run work. Independent field caps bound
+# each dimension, but their product is still unbounded; this budget rejects
+# combinations whose combined cost (roughly matrix cells touched) is far
+# beyond a practical local run while leaving the defaults orders of
+# magnitude below the ceiling.
+_MAX_WORK_UNITS = 10_000_000_000
 
 
 class ConfigError(ValueError):
@@ -299,6 +307,36 @@ class ExperimentConfig:
     aggregation: AggregationConfig = field(default_factory=AggregationConfig)
     sanity: SanityConfig = field(default_factory=SanityConfig)
 
+    def estimated_work_units(self) -> int:
+        """Estimate total per-run work for the enabled sections.
+
+        Deterministic proxy for the dominant costs: the quantile study's
+        finite-difference gradient evaluates an ``n_quantiles x n_targets``
+        objective twice per coordinate per replicate plus the brute-force tau
+        grid; the remaining sections contribute their nested loop counts.
+        Disabled sections contribute nothing.
+        """
+        n = self.n_replicates
+        work = 0
+        if self.filtering.enabled:
+            iterations = max(self.filtering.n_iterations,
+                             self.filtering.closed_form_iterations)
+            work += n * self.filtering.n_roles ** 2 * iterations
+        if self.calibration.enabled:
+            work += n * self.calibration.n_levels * self.calibration.n_observations
+        if self.quantile.enabled:
+            q = self.quantile
+            work += n * (2 * q.n_quantiles ** 2 * q.n_targets + q.brute_force_tau_points)
+        if self.projection.enabled:
+            work += n * sum(self.projection.atom_counts)
+        if self.sensitivity.enabled:
+            s = self.sensitivity
+            work += n * (len(s.gammas) * 16 + len(s.entropy_bins) + len(s.temperatures))
+        if self.aggregation.enabled:
+            a = self.aggregation
+            work += a.n_replicates * a.n_mechanisms * a.paraphrases_per_mechanism
+        return work
+
     def validate(self) -> None:
         if isinstance(self.seed, bool) or not isinstance(self.seed, int):
             raise ConfigError(f"seed must be an integer, got {self.seed!r}")
@@ -322,6 +360,13 @@ class ExperimentConfig:
             if not isinstance(section, cls):
                 raise ConfigError(f"{name} must be a {cls.__name__}")
             section.validate()
+        work = self.estimated_work_units()
+        if work > _MAX_WORK_UNITS:
+            raise ConfigError(
+                f"estimated work {work} exceeds the aggregate budget of "
+                f"{_MAX_WORK_UNITS} work units; lower n_replicates or the enabled "
+                "study dimensions"
+            )
 
     # ---------- conversion ----------
     def to_dict(self) -> dict[str, Any]:

@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: [ '3.12', '3.14', '3.15' ]
+        # 3.11 is the declared floor in pyproject.toml requires-python.
+        python-version: [ '3.11', '3.12', '3.14', '3.15' ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,6 +28,9 @@ jobs:
           enable-cache: true
       - name: Install the locked environment and optional MCP interface
         run: uv sync --frozen --extra mcp
+      - name: Reject stale committed derived evidence before regeneration
+        if: matrix.python-version == '3.12'
+        run: uv run --frozen python scripts/validate_project.py --bindings-only
       - name: Run lint, types, real method and MCP tests with coverage
         run: uv run --frozen python scripts/quality_gate.py --coverage
       - name: Build the installable software

@@ -20,6 +20,7 @@ import copy
 import json
 import re
 import shutil
+import warnings
 from pathlib import Path
 
 import pytest
@@ -227,6 +228,23 @@ def test_sensitivity_arms_contract(small_results):
         "gamma_max_abs_effect", "gamma_sweep_value",
         "entropy_bins_max_abs_effect", "entropy_bins_sweep_value",
         "temperature_max_abs_effect", "temperature_sweep_value"}
+
+
+def test_sensitivity_tiny_positive_temperature_is_finite():
+    """An accepted tiny temperature must not leak zero-log warnings or NaN."""
+    config = {
+        "n_replicates": 2,
+        "sensitivity": {"temperatures": [0.25, 1e-320]},
+        **{section: {"enabled": False} for section in (
+            "filtering", "calibration", "quantile", "projection",
+            "aggregation", "sanity")},
+    }
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RuntimeWarning)
+        results = run_experiments(config)
+    entropies = results["experiments"]["sensitivity"]["samples"]["policy_entropy_by_arm"]
+    assert all(value == value and abs(value) != float("inf") for value in entropies)
+    assert entropies[0] > 0.0
 
 
 def test_sanity_controls_all_pass(small_results):

@@ -106,6 +106,11 @@ two replicates are required anywhere a mean interval is reported.
 `ExperimentConfig` is the single typed source of seed, replicate count,
 confidence level, per-study settings, and resource caps. `from_dict` rejects
 unknown keys, wrong types, and out-of-range values; `load_config`/`save_config`
-round-trip JSON. RNG streams are addressed by `(seed, stream, replicate)`
+round-trip JSON. Per-field caps do not bound their product, so `validate`
+also enforces an aggregate work budget over the enabled sections: a
+configuration whose estimated cost (dominated by the quantile
+finite-difference grid) exceeds the budget is rejected with `ConfigError` before
+any study runs. `estimated_work_units()` reports the proxy used by the check.
+RNG streams are addressed by `(seed, stream, replicate)`
 through fixed stream ids in `rng.STREAM_IDS`; renumbering them changes every
 number and therefore the schema.

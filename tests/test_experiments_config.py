@@ -122,6 +122,40 @@ def test_n_roles_cap_matches_case_role_population():
     ExperimentConfig.from_dict({"filtering": {"n_roles": _N_ROLES}}).validate()
 
 
+def test_default_config_work_is_below_budget():
+    config = ExperimentConfig()
+    assert 0 < config.estimated_work_units() < 10_000_000_000
+
+
+def test_aggregate_work_budget_rejects_oversized_combination():
+    with pytest.raises(ConfigError, match="aggregate budget"):
+        ExperimentConfig.from_dict({
+            "n_replicates": 100_000,
+            "quantile": {"n_quantiles": 4096, "n_targets": 4096,
+                         "brute_force_tau_points": 2_000_001},
+        })
+
+
+def test_aggregate_work_budget_ignores_disabled_sections():
+    config = ExperimentConfig.from_dict({
+        "n_replicates": 100_000,
+        "quantile": {"enabled": False, "n_quantiles": 4096, "n_targets": 4096,
+                     "brute_force_tau_points": 2_000_001},
+    })
+    assert config.estimated_work_units() < 10_000_000_000
+
+
+def test_direct_dataclass_aggregate_budget_negative_control():
+    with pytest.raises(ConfigError, match="aggregate budget"):
+        ExperimentConfig(
+            n_replicates=100_000,
+            quantile=QuantileConfig(
+                n_quantiles=4096, n_targets=4096,
+                brute_force_tau_points=2_000_001,
+            ),
+        ).validate()
+
+
 def test_resource_caps_bind_list_lengths():
     with pytest.raises(ConfigError, match="at most 8"):
         ExperimentConfig.from_dict(

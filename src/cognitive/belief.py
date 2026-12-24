@@ -24,7 +24,7 @@ class CaseDiagramBelief:
     as a probability distribution over possible case role assignments.
 
     Attributes:
-        roles: List of case roles in the distribution.
+        roles: List of unique case roles in the distribution.
         probabilities: Array of probabilities (sums to 1.0).
         name: Optional label for this belief state.
     """
@@ -40,6 +40,8 @@ class CaseDiagramBelief:
                 f"roles ({len(self.roles)}) and probabilities "
                 f"({len(self.probabilities)}) must have same length"
             )
+        if len(set(self.roles)) != len(self.roles):
+            raise ValueError("roles must be unique")
         if not np.isclose(self.probabilities.sum(), 1.0):
             raise ValueError(
                 f"probabilities must sum to 1.0, got {self.probabilities.sum():.6f}"

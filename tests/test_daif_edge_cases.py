@@ -78,10 +78,9 @@ class TestConvergenceDetection:
         assert result.converged
 
     def test_high_dimensional_belief(self):
-        """50-state belief space should complete without error."""
-        n = 50
-        roles = list(CaseRole)[:3] * 17 + list(CaseRole)[:2]
-        roles = roles[:n]
+        """A belief over the full unique CaseRole population runs cleanly."""
+        roles = list(CaseRole)
+        n = len(roles)
         probs = np.ones(n) / n
         prior = CaseDiagramBelief(roles=roles, probabilities=probs, name="large")
         likelihoods = np.random.default_rng(42).dirichlet(np.ones(n))

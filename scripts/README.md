@@ -13,6 +13,7 @@ Run these from the project root; use uv for its declared environment.
 | `uv run python -m src.generate_manuscript_metrics` | Collect current source, test, coverage, and example metrics |
 | `uv run python scripts/inject_variables.py` | Recollect metrics and hydrate numbered manuscript chapters |
 | `uv run python scripts/validate_project.py` | Reject stale hydration, unresolved references, corrupt images, and registry mismatch |
+| `uv run python scripts/validate_project.py --bindings-only` | Check committed source bindings on a clean checkout or in CI before regeneration (no local receipt or environment match) |
 | `uv run python scripts/build_release.py --metadata-only` | Generate citation/software/deposit metadata from canonical inputs |
 | `uv run python scripts/build_release.py` | Require current evidence and assemble the reproducibility archive |
 | `uv run python scripts/evidence_status.py` | Read-only JSON report of quality, experiments, manuscript, metadata, visual-review, and release evidence states (exit 0 only when all stages validate) |

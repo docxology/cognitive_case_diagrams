@@ -230,6 +230,58 @@ def test_valid_artifact_passes_all_gates(gate_tree: Path) -> None:
     assert "visual review" in result["status"]
 
 
+def test_bindings_only_passes_without_local_receipt_or_environment(gate_tree: Path) -> None:
+    registry_path = gate_tree / "output" / "figures" / "figure_registry.json"
+    registry = json.loads(registry_path.read_text())
+    registry[0]["environment_fingerprint"] = "0" * 64
+    registry_path.write_text(json.dumps(registry))
+    write_variables_manifest(gate_tree, _metrics(gate_tree))
+    for relative in ("output/reports/quality_receipt.json",
+                     "output/reports/pytest.xml", "coverage.json"):
+        path = gate_tree / relative
+        if path.exists():
+            path.unlink()
+    # The strict gate needs the receipt; the bindings-only gate tolerates a
+    # clean checkout and a different rendering environment.
+    with pytest.raises(FileNotFoundError):
+        validate_project(gate_tree)
+    result = validate_project(gate_tree, require_local_receipt=False)
+    assert result["figures"] == 1
+
+
+def test_bindings_only_rejects_stale_source_fingerprint(gate_tree: Path) -> None:
+    source = gate_tree / "docs" / "manuscript" / "01_a.md"
+    source.write_text(source.read_text() + "\nExtra authored line.\n")
+    with pytest.raises(ValueError, match="stale"):
+        validate_project(gate_tree, require_local_receipt=False)
+
+
+def test_bindings_only_rejects_stale_metrics_binding(gate_tree: Path) -> None:
+    metrics = _metrics(gate_tree)
+    metrics["quality_fingerprint_short"] = "0" * 12
+    _write_metrics(gate_tree, metrics)
+    with pytest.raises(ValueError, match="Metrics quality fingerprint is stale"):
+        validate_project(gate_tree, require_local_receipt=False)
+
+
+def test_bindings_only_rejects_stale_manifest_inputs(gate_tree: Path) -> None:
+    path = gate_tree / "output" / "manuscript_variables.json"
+    manifest = json.loads(path.read_text())
+    manifest["inputs"]["output/figures/figure_registry.json"] = "0" * 64
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="manifest inputs are stale"):
+        validate_project(gate_tree, require_local_receipt=False)
+
+
+def test_bindings_only_rejects_stale_manifest_values(gate_tree: Path) -> None:
+    path = gate_tree / "output" / "manuscript_variables.json"
+    manifest = json.loads(path.read_text())
+    manifest["variables"]["total_test_count"]["value"] = "999"
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="manifest values are stale"):
+        validate_project(gate_tree, require_local_receipt=False)
+
+
 def test_markdown_table_lint_flags_unescaped_math_pipe(tmp_path: Path) -> None:
     """The 11b-style defect — a row like ``| $|Z|$ | ... |`` — splits into more
     cells than its header and carries an unescaped pipe inside inline math."""

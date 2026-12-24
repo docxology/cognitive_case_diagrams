@@ -691,7 +691,8 @@ def run_sensitivity(
         g_vec = rng.uniform(-1.0, 1.0, 5)
         for ti, temp in enumerate(temperatures):
             policy = softmax_policy_selection(g_vec, temperature=temp)
-            temp_entropies[ti, r] = float(-np.sum(policy * np.log(policy)))
+            positive = policy[policy > 0]
+            temp_entropies[ti, r] = float(-np.sum(positive * np.log(positive)))
 
     def arm_block(matrix: np.ndarray, values: list[float], unit: str,
                   quantity: str) -> dict[str, Any]:

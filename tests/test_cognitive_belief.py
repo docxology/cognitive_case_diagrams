@@ -87,6 +87,23 @@ class TestCaseDiagramBelief:
         with pytest.raises(ValueError):
             belief.probability_of(CaseRole.DAT)
 
+    def test_duplicate_roles_raise(self) -> None:
+        """Duplicate role names are rejected so mass maps to one role."""
+        with pytest.raises(ValueError, match="unique"):
+            CaseDiagramBelief(
+                roles=[CaseRole.NOM, CaseRole.NOM],
+                probabilities=np.array([0.3, 0.7]),
+            )
+
+    def test_probability_of_returning_the_full_role_mass(self) -> None:
+        """A unique-role belief exposes each role's assigned probability."""
+        belief = CaseDiagramBelief(
+            roles=[CaseRole.NOM, CaseRole.ACC, CaseRole.DAT],
+            probabilities=np.array([0.25, 0.5, 0.25]),
+        )
+        assert belief.probability_of(CaseRole.ACC) == pytest.approx(0.5)
+        assert belief.probability_of(CaseRole.DAT) == pytest.approx(0.25)
+
     def test_name_default(self) -> None:
         """Default name is 'belief'."""
         belief = CaseDiagramBelief(

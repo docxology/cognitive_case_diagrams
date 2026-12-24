@@ -116,8 +116,54 @@ def lint_manuscript_equation_labels(sources: dict[str, str]) -> list[str]:
     return findings
 
 
-def validate_project(root: Path) -> dict:
-    """Raise ValueError on missing, stale, malformed, or unresolved artifacts."""
+def _validate_manifest_bindings(root: Path, metrics: dict, fingerprint: str) -> None:
+    """Receipt-free source-binding checks for a clean checkout or CI drift gate.
+
+    The local quality receipt and the rendering environment are deliberately
+    excluded: neither survives a clone, and the committed figures may have
+    been rendered under a different interpreter. Everything that binds
+    committed derived artifacts to their source inputs is checked.
+    """
+    manifest = json.loads(
+        (root / 'output/manuscript_variables.json').read_text(encoding='utf-8'))
+    if manifest.get('quality_input_fingerprint') != fingerprint:
+        raise StaleEvidenceError('Manuscript variable manifest is stale')
+    if metrics.get('quality_fingerprint_short') != fingerprint[:12]:
+        raise StaleEvidenceError('Metrics quality fingerprint is stale')
+    expected = {
+        relative: hashlib.sha256((root / relative).read_bytes()).hexdigest()
+        for relative in (
+            'output/experiments/results.json',
+            'output/figures/figure_registry.json',
+            'docs/figure_alt_text.json',
+        )
+    }
+    for path in (root / 'docs/manuscript').iterdir():
+        if path.is_file():
+            expected[path.relative_to(root).as_posix()] = hashlib.sha256(
+                path.read_bytes()).hexdigest()
+    recorded = {
+        name: digest for name, digest in manifest.get('inputs', {}).items()
+        if name != 'output/reports/quality_receipt.json'
+    }
+    if recorded != expected:
+        raise StaleEvidenceError('Manuscript variable manifest inputs are stale')
+    values = {
+        name: entry.get('value')
+        for name, entry in manifest.get('variables', {}).items()
+    }
+    if values != metrics:
+        raise StaleEvidenceError('Manuscript variable manifest values are stale')
+
+
+def validate_project(root: Path, *, require_local_receipt: bool = True) -> dict:
+    """Raise ValueError on missing, stale, malformed, or unresolved artifacts.
+
+    ``require_local_receipt=False`` skips the checks that bind a local quality
+    receipt and the live rendering environment, so committed derived
+    artifacts can be checked for source drift on a clean checkout or in CI
+    before regeneration. The default remains the strict local gate.
+    """
     source = root / 'docs/manuscript'
     chapters = sorted(source.glob('[0-9]*.md'))
     if not chapters:
@@ -129,8 +175,11 @@ def validate_project(root: Path) -> dict:
     findings = scan_hard_coded_claims(sources)
     if findings:
         raise ValueError('Hard-coded manuscript claims: ' + '; '.join(findings))
-    validate_variables_manifest(root, metrics)
     figure_inputs = quality_input_fingerprint(root)['sha256']
+    if require_local_receipt:
+        validate_variables_manifest(root, metrics)
+    else:
+        _validate_manifest_bindings(root, metrics, figure_inputs)
     hydrated = root / 'output/manuscript'
     if {p.name for p in hydrated.glob('[0-9]*.md')} != set(sources):
         raise ValueError('Hydrated chapter set differs from source')
@@ -192,7 +241,7 @@ def validate_project(root: Path) -> dict:
             raise StaleEvidenceError(f'Stale figure generation inputs: {relative}')
         if 'environment_fingerprint' not in entry:
             raise StaleEvidenceError(f'Missing figure generation environment fingerprint: {relative}')
-        if entry['environment_fingerprint'] != environment_fingerprint():
+        if require_local_receipt and entry['environment_fingerprint'] != environment_fingerprint():
             raise StaleEvidenceError(f'Stale figure generation environment: {relative}')
         if Path(entry.get('path', '')).is_absolute() or (root / entry.get('path', '')).resolve() != image.resolve():
             raise ValueError(f'Figure registry path mismatch: {relative}')

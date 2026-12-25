@@ -1,6 +1,6 @@
 # Release workflow
 
-The release is a coupled set of source, synthetic experiment results, figures, hydrated manuscript, PDF, web article, software distributions, and provenance. Edit source writers first. Rebuild any dependent artifacts after changing their inputs.
+The release is a coupled set of source, synthetic experiment results, figures, hydrated manuscript, PDF, EPUB, web article, software distributions, and provenance. Edit source writers first. Rebuild any dependent artifacts after changing their inputs.
 
 ## Canonical inputs and evidence
 
@@ -13,7 +13,7 @@ The release is a coupled set of source, synthetic experiment results, figures, h
 | Figures | `src/visualization`, `scripts/generate_diagrams.py` | Generator failure, missing image, checksum/label/alt-text mismatch |
 | Manuscript variables | `src/manuscript_variables.py`, `scripts/inject_variables.py` | Missing/stale evidence, unresolved variables, forbidden literal claims |
 | Citation and deposit metadata | `src/release_metadata.py`, `scripts/build_release.py --metadata-only` | Sidecars differ from canonical configuration and hydrated abstract |
-| Visual inspection | `src/publication_review.py` | Uninspected page or figure, failed browser observation, changed source or artifact bytes |
+| Visual inspection | `src/publication_review.py` | Uninspected page or figure, failed browser observation, changed source or rendered artifact bytes |
 | Reproducibility archive | `src/release_bundle.py`, `scripts/build_release.py` | Unsafe paths, symlinks, private derived paths, duplicate files, changed bytes, mismatched hashes |
 
 Quality receipts are local execution records, not signed attestations. Visual review records describe completed reviewer observations; their validator checks completeness and freshness, not aesthetic or scientific truth. The public receipt fields include test totals, line and branch coverage, an input fingerprint, a timestamp, and the suite command. The original JUnit and coverage files remain necessary to validate that receipt locally.
@@ -34,7 +34,7 @@ uv build --no-sources
 uv run python scripts/evidence_status.py
 ```
 
-Render through the pinned Template using the [reproduction guide](reproduction.md). Inspect every final PDF page and every figure; check PDF identity/metadata, web images, internal links, browser console, keyboard navigation, and narrow viewport behavior. Record only observations actually completed through `record_publication_review`. The record binds the current publication bytes and tested source. A late change invalidates it.
+Render through the pinned Template using the [reproduction guide](reproduction.md). Inspect every final PDF page and every figure; check PDF identity/metadata, EPUB reading order and local references, web images, internal links, browser console, keyboard navigation, and narrow viewport behavior. Record only observations actually completed through `record_publication_review`. The record binds the current publication bytes and tested source. A late change invalidates it.
 
 Then run `uv run python scripts/build_release.py`. The builder requires current quality, artifact, metadata, and visual evidence. It rejects skipped tests so the optional MCP integration must execute in the release environment. Install the built wheel in a clean environment outside the checkout and exercise the installed MCP stdio server with a real SDK client before publication.
 

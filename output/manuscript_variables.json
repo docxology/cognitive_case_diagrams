@@ -31,11 +31,11 @@
     "docs/manuscript/config.yaml": "d7c82af537c6906b0cc1255397852aab32468c83ad18ddab3b4104a39bfeb15c",
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
-    "output/experiments/results.json": "74798b21b941a82c85eb408f950869e84a828b97c76c9c40b970ccca0a4d90eb",
-    "output/figures/figure_registry.json": "723bc44034b1267a3b6c0dd650e2256e5750fc0b5b75eca821fbec06ce892f81",
-    "output/reports/quality_receipt.json": "78d28143c59cbdf6d290aeab2699dbd5d1ea21e0cb360c7d44f8bec7cb5bac86"
+    "output/experiments/results.json": "23ec778161cc4decaaf03a7d859cadf784b85af16f4eae24abcf6a93fe17d687",
+    "output/figures/figure_registry.json": "e6da261e3d7c3069be65e5e27a2c1b3cad833abee84be93093d9d81426fa1780",
+    "output/reports/quality_receipt.json": "7d843d9d6849eee97537f3c5de1e0c12e369643bb218a2300d4a76ccdb880892"
   },
-  "quality_input_fingerprint": "93c7c8a9603b6b6c93f986cc3b99a0dbf046e59d5ae08cbfc52f89c78821053a",
+  "quality_input_fingerprint": "575a52fdaaad8aec35b211d4b537904bd3aa2f1ae325dccdc1599a901ca89a6a",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -144,7 +144,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_covered",
         "unit": "count"
       },
-      "value": "7162"
+      "value": "7165"
     },
     "coverage_lines_total": {
       "spec": {
@@ -156,7 +156,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_total",
         "unit": "count"
       },
-      "value": "7622"
+      "value": "7624"
     },
     "coverage_percent": {
       "spec": {
@@ -168,7 +168,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_percent",
         "unit": "percent"
       },
-      "value": "92.50"
+      "value": "92.52"
     },
     "daif_assignment_iterations": {
       "spec": {
@@ -1428,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "93c7c8a9603b"
+      "value": "575a52fdaaad"
     },
     "quality_receipt_generated_at": {
       "spec": {
@@ -1440,7 +1440,7 @@
         "source": "src.release_validation.validate_quality_receipt -> generated_at",
         "unit": "timestamp"
       },
-      "value": "2026-12-24T02:40:07.578047+00:00"
+      "value": "2026-12-25T00:42:14.521300+00:00"
     },
     "quantum_acc_probability": {
       "spec": {
@@ -1608,7 +1608,7 @@
         "source": "src.generate_manuscript_metrics._count_collected_tests",
         "unit": "count"
       },
-      "value": "1925"
+      "value": "1930"
     },
     "total_test_files": {
       "spec": {
@@ -1656,7 +1656,7 @@
         "source": "src.release_validation.validate_quality_receipt -> pytest_passed",
         "unit": "count"
       },
-      "value": "1925"
+      "value": "1930"
     },
     "total_tests_skipped": {
       "spec": {

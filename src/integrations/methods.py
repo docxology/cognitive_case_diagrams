@@ -531,16 +531,16 @@ def variational_message_update(
     bookkeeping. This is not general factor-graph or loopy inference.
     """
     size = len(observations)
+    if len(prior_precision) not in (1, size) or len(likelihood_precision) not in (1, size):
+        raise ValueError(
+            f"precisions must have length {size} (or 1 to broadcast)"
+        )
     q, posterior_precision = variational_message_passing(
         np.asarray(observations, dtype=np.float64),
         np.asarray(prior_precision, dtype=np.float64),
         np.asarray(likelihood_precision, dtype=np.float64),
         n_iterations=n_iterations,
     )
-    if len(prior_precision) not in (1, size) or len(likelihood_precision) not in (1, size):
-        raise ValueError(
-            f"precisions must have length {size} (or 1 to broadcast)"
-        )
     return MessagePassingResult(
         probabilities=[_finite(float(p), "probabilities") for p in q],
         posterior_precision=[_finite(float(l), "posterior_precision") for l in posterior_precision],

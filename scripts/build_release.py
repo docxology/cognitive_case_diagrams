@@ -46,13 +46,14 @@ def main() -> int:
         metadata = validate_release_metadata(ROOT)
         required = [
             ROOT / "output/pdf/cognitive_case_diagrams_combined.pdf",
+            ROOT / "output/epub/cognitive_case_diagrams_combined.epub",
             ROOT / "output/web/index.html",
             ROOT / "output/experiments/results.json",
             ROOT / "SKILL.md",
         ]
         if any(not p.is_file() for p in required):
             raise ValueError(
-                "Release requires PDF, HTML, experiment results, and installable skill"
+                "Release requires PDF, EPUB, HTML, experiment results, and installable skill"
             )
         destination = (
             args.output or ROOT / "output/releases" / f"v{metadata['version']}"

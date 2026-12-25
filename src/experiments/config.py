@@ -335,6 +335,15 @@ class ExperimentConfig:
         if self.aggregation.enabled:
             a = self.aggregation
             work += a.n_replicates * a.n_mechanisms * a.paraphrases_per_mechanism
+            largest_class = a.paraphrases_per_mechanism + 2
+            work += (
+                a.n_replicates
+                * a.n_mechanisms
+                * largest_class
+                * (largest_class - 1)
+                * (largest_class - 2)
+                // 6
+            )
         return work
 
     def validate(self) -> None:

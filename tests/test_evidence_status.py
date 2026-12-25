@@ -122,6 +122,9 @@ def _integrated_tree(gate_tree: Path) -> Path:
     pdf = gate_tree / "output" / "pdf" / "cognitive_case_diagrams_combined.pdf"
     pdf.parent.mkdir(parents=True, exist_ok=True)
     _write_real_pdf(pdf)
+    epub = gate_tree / "output" / "epub" / "cognitive_case_diagrams_combined.epub"
+    epub.parent.mkdir(parents=True, exist_ok=True)
+    epub.write_bytes(b"EPUB fixture bytes")
     web = gate_tree / "output" / "web" / "index.html"
     _write_web_page(web)
     record_publication_review(
@@ -286,6 +289,9 @@ def test_visual_review_stage_states(gate_tree: Path) -> None:
     pdf = gate_tree / "output" / "pdf" / "cognitive_case_diagrams_combined.pdf"
     pdf.parent.mkdir(parents=True, exist_ok=True)
     _write_real_pdf(pdf)
+    epub = gate_tree / "output" / "epub" / "cognitive_case_diagrams_combined.epub"
+    epub.parent.mkdir(parents=True, exist_ok=True)
+    epub.write_bytes(b"EPUB fixture bytes")
     web = gate_tree / "output" / "web" / "index.html"
     _write_web_page(web)
     _, report = status_of(gate_tree)

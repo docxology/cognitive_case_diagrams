@@ -35,7 +35,7 @@ _RELEASE_SHIPPED_ROOT_FILES = (
 )
 _ROOT_FILES = tuple(sorted(set(_QUALITY_ROOT_FILES) | set(_RELEASE_SHIPPED_ROOT_FILES)))
 _EXPLICIT_HIDDEN_FILES = frozenset({".zenodo.json", ".gitignore", ".github/workflows/ci.yml"})
-_GENERATED_ROOTS = ("output/figures", "output/experiments", "output/manuscript", "output/web")
+_GENERATED_ROOTS = ("output/figures", "output/experiments", "output/manuscript", "output/web", "output/epub")
 _GENERATED_SUFFIXES = frozenset(
     {
         ".png",
@@ -50,6 +50,7 @@ _GENERATED_SUFFIXES = frozenset(
         ".js",
         ".ico",
         ".txt",
+        ".epub",
     }
 )
 _CACHE_PARTS = QUALITY_CACHE_PARTS

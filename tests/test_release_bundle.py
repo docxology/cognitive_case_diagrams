@@ -240,6 +240,16 @@ def test_additional_hook_cannot_publish_private_in_root_file(release_tree: Path,
         build_release_archive(release_tree, tmp_path / "bad.zip", version="2.4.0", publication_date="2026-09-07", additional_files=[release_tree / ".env"])
 
 
+def test_epub_render_product_is_collected(release_tree: Path) -> None:
+    epub = release_tree / "output" / "epub" / "cognitive_case_diagrams_combined.epub"
+    epub.parent.mkdir(parents=True)
+    epub.write_bytes(b"EPUB bytes")
+    names = {
+        path.relative_to(release_tree).as_posix() for path in collect_release_files(release_tree)
+    }
+    assert "output/epub/cognitive_case_diagrams_combined.epub" in names
+
+
 def test_egg_info_residue_is_never_collected(release_tree: Path) -> None:
     residue = release_tree / "src" / "cognitive_case_diagrams.egg-info"
     residue.mkdir()

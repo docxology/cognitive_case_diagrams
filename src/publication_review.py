@@ -29,6 +29,7 @@ def publication_fingerprint(project_root: Path) -> dict[str, Any]:
     root = project_root.resolve(strict=True)
     paths = [
         root / "output/pdf/cognitive_case_diagrams_combined.pdf",
+        root / "output/epub/cognitive_case_diagrams_combined.epub",
         root / "output/web/index.html",
         root / "output/figures/figure_registry.json",
         root / "output/metrics.json",

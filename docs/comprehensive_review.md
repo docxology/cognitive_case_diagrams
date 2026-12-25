@@ -58,7 +58,7 @@ All numerical examples are synthetic. There is no corpus split, annotation valid
 
 The coverage floor applies to combined statement/branch coverage, not to a separate 90% branch-only threshold. Test success does not establish numerical stability for every extreme floating-point input. The selected runtime is recorded below; a multi-version Python matrix was not run. No repository-wide vulnerability or secret scan is claimed.
 
-The current manuscript is maintained as PDF and HTML. Automatic slide exports were disabled because the revised paper does not supply a validated slide design; obsolete renderer-owned slide products are not current deliverables. Historical unprefixed section HTML was moved into `output/review/prior_revision/web/` so it cannot be mistaken for the current article. Automated LLM reviews and translations remain disabled by the author's existing configuration.
+The current manuscript is maintained as PDF, HTML, and EPUB. Automatic slide exports were disabled because the revised paper does not supply a validated slide design; obsolete renderer-owned slide products are not current deliverables. Historical unprefixed section HTML was moved into `output/review/prior_revision/web/` so it cannot be mistaken for the current article. Automated LLM reviews and translations remain disabled by the author's existing configuration.
 
 Shared template release validation remains red for artifact-path/inventory expectations and rejection of the existing intermediate category symlink. The project checks and successful rendering do not override this failure. The PDF has no structural tagging, so authored figure descriptions and successful browser checks do not establish PDF/UA conformance or a complete accessibility audit.
 

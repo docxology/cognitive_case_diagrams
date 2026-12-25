@@ -4156,7 +4156,7 @@
       "src/enriched_cat/__init__.py": "15b0c317d00e4a22bfbef08ec7d343ac8cccc4552abc6d9d78d7bfbd49f19a05",
       "src/enriched_cat/enriched.py": "cbe7f8279014809dd040ac7d63d91561f99a8ae30d37ed6219a6053a7d464b18",
       "src/experiments/__init__.py": "a0af84f9fe1bf0558a5351b2bbeeb39e9b3c99d5451542d306a41fbef0271d73",
-      "src/experiments/config.py": "3f15f9a1e87147478004b69726b117988639dd05ea15498b2fc9e0f4332dce2e",
+      "src/experiments/config.py": "295b5726ded112bde25e6c2f7a971a75ee6e9c6fa3c53f29f9acf85260b9cd08",
       "src/experiments/rng.py": "58950d72c68d7afc079691cdb5340fa3ea9c1c34ad0dbaa841ef4236886a9673",
       "src/experiments/runner.py": "748c3f47fbb83ae2f8504823bdd694575935bceba694ed8785db4171fa21c926",
       "src/experiments/serialization.py": "cf33114676d927deec8a043a2f27cdf719fc5dd0ea2249d6720fda76caabf069",
@@ -4172,7 +4172,7 @@
       "src/topos_theory/__init__.py": "b18f95ba4da17edfc13142479e2496421ee2aaa806297025602387a33f932abb",
       "src/topos_theory/topos.py": "3c6715948201bf5984dc3e21b66475a6b5f0d1bfff62d0f59ed9cb96efbc5fda"
     },
-    "source_sha256": "4ac694a1f2b4865c0ab32b367e5759450f8b1009ba595445c6328cfb47f61183"
+    "source_sha256": "80adba185351e6f203121d78c48762322900b12df08b719b7feac55ef3387785"
   },
   "schema_version": "1.0",
   "variables": {

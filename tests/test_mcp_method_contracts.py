@@ -333,6 +333,22 @@ async def test_variational_message_update_rejects_nonpositive_precision(
     assert "positive" in result.content[0].text
 
 
+@pytest.mark.parametrize("field", ["prior_precision", "likelihood_precision"])
+async def test_variational_message_update_rejects_mismatched_precision_length(
+    client: Any, field: str
+) -> None:
+    payload = {
+        "observations": [0.1, 0.2, 0.3],
+        "prior_precision": [1.0, 1.0, 1.0],
+        "likelihood_precision": [0.5, 0.5, 0.5],
+        "n_iterations": 2,
+    }
+    payload[field] = [1.0, 1.0]
+    result = await client.call_tool("variational_message_update", payload)
+    assert result.is_error is True
+    assert "precisions must have length 3 (or 1 to broadcast)" in result.content[0].text
+
+
 async def test_expected_information_gain_matches_analytic_contributions(
     client: Any,
 ) -> None:

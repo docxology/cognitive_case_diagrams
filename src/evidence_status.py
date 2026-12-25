@@ -187,6 +187,7 @@ def _stage_visual_review(root: Path) -> dict[str, Any]:
     artifact = REVIEW_PATH.as_posix()
     rendered = (
         "output/pdf/cognitive_case_diagrams_combined.pdf",
+        "output/epub/cognitive_case_diagrams_combined.epub",
         "output/web/index.html",
     )
     absent = [name for name in rendered if not (root / name).is_file()]

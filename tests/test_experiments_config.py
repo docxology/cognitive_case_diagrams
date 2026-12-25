@@ -145,6 +145,18 @@ def test_aggregate_work_budget_ignores_disabled_sections():
     assert config.estimated_work_units() < 10_000_000_000
 
 
+def test_aggregate_work_budget_rejects_maximal_aggregation_closure_cost():
+    with pytest.raises(ConfigError, match="aggregate budget"):
+        ExperimentConfig.from_dict({
+            "n_replicates": 100_000,
+            "aggregation": {
+                "n_replicates": 100_000,
+                "n_mechanisms": 256,
+                "paraphrases_per_mechanism": 64,
+            },
+        })
+
+
 def test_direct_dataclass_aggregate_budget_negative_control():
     with pytest.raises(ConfigError, match="aggregate budget"):
         ExperimentConfig(

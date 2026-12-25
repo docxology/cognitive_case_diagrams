@@ -33,6 +33,7 @@ def review_tree(tmp_path: Path) -> Path:
             "<body><p>Fixture</p></body></html>"
         ),
         "output/pdf/cognitive_case_diagrams_combined.pdf": None,
+        "output/epub/cognitive_case_diagrams_combined.epub": "EPUB bytes are opaque to the receipt",
         "output/figures/figure_registry.json": '[{"filename":"a.png"}]',
         "output/figures/a.png": "Image bytes are opaque to the receipt",
         "output/metrics.json": '{}',
@@ -97,6 +98,7 @@ def test_incomplete_inspection_rejected(review_tree: Path, field: str, value: ob
     "src/example.py", "docs/manuscript/01_a.md", "output/manuscript/01_a.md",
     "output/web/index.html", "output/figures/a.png", "output/experiments/results.json",
     "output/pdf/cognitive_case_diagrams_combined.pdf",
+    "output/epub/cognitive_case_diagrams_combined.epub",
 ])
 def test_late_changes_invalidate_inspection(review_tree: Path, name: str) -> None:
     record_publication_review(review_tree, **observations())

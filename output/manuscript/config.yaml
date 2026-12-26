@@ -112,3 +112,17 @@ render:
     slides: false
     docx: false
     epub: true
+
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_case_systems.md
+  - 03_categorial_grammar.md
+  - 04_categorical_semantics.md
+  - 05_enriched_categories.md
+  - 06_topos_theory.md
+  - 07_cognitive_integration.md
+  - 08_quantum_active_inference.md
+  - 09_ai_implications.md
+  - 10_conclusion.md
+  - 11_syntactic_sentence_diagrams.md

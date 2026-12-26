@@ -32,10 +32,10 @@
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
     "output/experiments/results.json": "23ec778161cc4decaaf03a7d859cadf784b85af16f4eae24abcf6a93fe17d687",
-    "output/figures/figure_registry.json": "f7f79881189e15f503a05f00713611671b710e2a90ca26c446b780f7d90f35f6",
+    "output/figures/figure_registry.json": "f0f0ed7361e79c076cb6ee74286822f7b706ce131a1667582279073b5fa9e19a",
     "output/reports/quality_receipt.json": "7d843d9d6849eee97537f3c5de1e0c12e369643bb218a2300d4a76ccdb880892"
   },
-  "quality_input_fingerprint": "78cfdc6a7b7b1b5242fa5d0275aa2cd8d9121801474b46b3c29a9a79d60980d9",
+  "quality_input_fingerprint": "1feb88fddc75a07f04e2f88aa51d9e4668fecdf01cbd5f10ef70db1012462b66",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -1428,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "78cfdc6a7b7b"
+      "value": "1feb88fddc75"
     },
     "quality_receipt_generated_at": {
       "spec": {

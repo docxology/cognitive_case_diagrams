@@ -21,6 +21,8 @@ from .prediction_error import prediction_error, p600_amplitude_ratio
 from .action_selection import expected_free_energy
 from .reanalysis import magnitude_reanalysis_cost, n400_amplitude_proxy
 
+__version__ = "2.7.0"
+
 __all__ = [
     "CaseDiagramBelief",
     "kl_divergence",

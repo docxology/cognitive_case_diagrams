@@ -28,14 +28,14 @@
     "docs/manuscript/11c_automated_test_inventory.md": "e5380601e2d804580e6ee6a6d59fbf11f22d50499be491e0a3e1f46c61881cbc",
     "docs/manuscript/AGENTS.md": "4405e5e1b2aa0eaeeba282dd4cd09a0742b4697e240037560f6c64d401808cb1",
     "docs/manuscript/README.md": "882660cd1cad4d86c0c135eb26cba7a2ffd79173e8e57552065729882c138a62",
-    "docs/manuscript/config.yaml": "d7c82af537c6906b0cc1255397852aab32468c83ad18ddab3b4104a39bfeb15c",
+    "docs/manuscript/config.yaml": "27ada28fb211d2296e963f2452bbf66eefb51a246cff210ae66f664e49d2b7b0",
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
     "output/experiments/results.json": "23ec778161cc4decaaf03a7d859cadf784b85af16f4eae24abcf6a93fe17d687",
-    "output/figures/figure_registry.json": "e6da261e3d7c3069be65e5e27a2c1b3cad833abee84be93093d9d81426fa1780",
+    "output/figures/figure_registry.json": "f7f79881189e15f503a05f00713611671b710e2a90ca26c446b780f7d90f35f6",
     "output/reports/quality_receipt.json": "7d843d9d6849eee97537f3c5de1e0c12e369643bb218a2300d4a76ccdb880892"
   },
-  "quality_input_fingerprint": "575a52fdaaad8aec35b211d4b537904bd3aa2f1ae325dccdc1599a901ca89a6a",
+  "quality_input_fingerprint": "78cfdc6a7b7b1b5242fa5d0275aa2cd8d9121801474b46b3c29a9a79d60980d9",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -1428,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "575a52fdaaad"
+      "value": "78cfdc6a7b7b"
     },
     "quality_receipt_generated_at": {
       "spec": {

@@ -2,7 +2,7 @@
 
 Follow [project](../../AGENTS.md) and [documentation](../AGENTS.md) guidance. The [chapter map](README.md) inventories the numbered sources. Configuration is authoritative for working version, date, authors, DOI fields, and publication status; prose quotes them only through injection.
 
-Use Markdown headings with stable identifiers and Pandoc references such as `[@sec:case-systems]`. Use labelled Markdown figures with paths under `output/figures/`, relative to the project root because this renderer resolves resources there. Do not hand-edit injected output. Braced `${identifier}` tokens are reserved for registry variables; mathematical dollar delimiters remain literal.
+Use Markdown headings with stable identifiers and Pandoc references such as `[@sec:case-systems]`. Link each labelled figure from its chapter with `../../output/figures/<filename>`. Keep the project-relative path in the figure registry. Both the authored and hydrated chapters must resolve to that file. Do not hand-edit injected output. Braced `${identifier}` tokens are reserved for registry variables; mathematical dollar delimiters remain literal.
 
 ## Variable injection is the only channel for quantities
 

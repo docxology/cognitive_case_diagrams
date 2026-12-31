@@ -2,40 +2,40 @@
   "inputs": {
     "docs/figure_alt_text.json": "d3805ae4e41e7cdd4c6965361d21a4ccfe1f46dd8a16cee0552a3e1012304a26",
     "docs/manuscript/00_abstract.md": "706642505236ea7be985ecaff0f72c8673543ebe42a75eed600c4bbb26e851ab",
-    "docs/manuscript/01_introduction.md": "cf6d9011b0b19692027239aba8615c3d9509cd8fc819516fa3dfc56c95b8adee",
+    "docs/manuscript/01_introduction.md": "11d3397591cf1f630b59416480b8e5b0285e2c88549839bd73d7242dcbd6095c",
     "docs/manuscript/01a_research_questions.md": "01e684eee30f60bba133a7c3ef44fe2bc4eac738e367bd3e6730ead12a490e2c",
-    "docs/manuscript/02_case_systems.md": "b3cc5b6eba5a3d750dbf69a0f51d2d80c9636f93cdca48ec7c674782542ad0fb",
-    "docs/manuscript/02b_case_categories.md": "b1e3efc82fdf02d5a4734ba4594ac89faf17ea51b84d741f5311d4f05f48e6d9",
-    "docs/manuscript/03_categorial_grammar.md": "c7e24b65a853540ab97028b19cc233c8124c2dc6ad43644dfdeda29e8a60409e",
-    "docs/manuscript/03b_case_type_logic.md": "ca999176c10a87809a652a362f1936ad9b3cfaa1c73af1681158ead57322d78d",
-    "docs/manuscript/04_categorical_semantics.md": "2431abe25da5e2343c7f8a1d598f20aaf61b623d70f43ac4e19f8d2fc1d48813",
-    "docs/manuscript/04b_compact_closure_complexity.md": "fb3b19daf6a263ebd2ba6babac03c112724043ef400e1c3349398aed61b8fb16",
-    "docs/manuscript/04c_discourse_complexity.md": "e24ea3f95a320bb34d2acb1eb5863b1a360d685e5066c3b84156e125ccd07c50",
-    "docs/manuscript/05_enriched_categories.md": "83670bb0d3c2e86c2ad5d3c9a7ef11ebd02211865e150c9bcb614fde61eba786",
+    "docs/manuscript/02_case_systems.md": "fa859814d207940730a0cef987f9750e382ad88234643e6d846c0bda6356aaee",
+    "docs/manuscript/02b_case_categories.md": "83e9ae591d8aa07789f9e61db9bdf6476db00a502baf86fd4bd35d1ef56d8d7a",
+    "docs/manuscript/03_categorial_grammar.md": "df2b71c1a097b7baacdc620be9acb06a1a3d42f91f36f2abf946abbe79295305",
+    "docs/manuscript/03b_case_type_logic.md": "f13136acf297e1e58153987880b0e127c92d659d7237a3807eb292c10d2801ca",
+    "docs/manuscript/04_categorical_semantics.md": "4a57cec0df84e51760509a1fd5da5c47347039838ecce25a07b2e8d220fc3496",
+    "docs/manuscript/04b_compact_closure_complexity.md": "33ce2686622a6d078085aabdf1829077422034068caf344ff94ec1136493644f",
+    "docs/manuscript/04c_discourse_complexity.md": "b72a6d6e85bc8a04ea8dc8e1a85d22a80331f1311e162fc2cba03ff8be9685b9",
+    "docs/manuscript/05_enriched_categories.md": "bccce8104fd1e6c859c05ea2e41e3e746f197aa5b892455381c378f4eb1df1d5",
     "docs/manuscript/05b_magnitude_homology.md": "fba03e078104a32e8e72c315f8156a108cf2c9349b6b250e31a4d88890d7b2e6",
-    "docs/manuscript/06_topos_theory.md": "c327fa18f42f3c48cd17f2a1ff9d6d5cba0a78403fc0975654c333651388df2c",
-    "docs/manuscript/07_cognitive_integration.md": "3010d2afb67b4be5ee41885619587602d6be6eacbac8478c43fb9f39e3c12287",
+    "docs/manuscript/06_topos_theory.md": "47bce4fdf054e5e8178bb75d4e2d1edbdfa3fc9d3d27e89d90ffba8c500bb940",
+    "docs/manuscript/07_cognitive_integration.md": "1acab126333d87e64c3d7346ae18c0f898b3658aa65ce968c51f4ac71b720705",
     "docs/manuscript/07b_diagrammatic_cognition.md": "9a28ac20048437cb8a477b6e8db31e893ef43e7a1a88277c096fffec8e8138cb",
-    "docs/manuscript/07c_daif_results.md": "c53bd3904e3f89c00da310ee711d65b604ca67e55e13f6fd30cf0fa86d8fbdc6",
-    "docs/manuscript/07d_synthetic_statistics.md": "aa9d5c2fde386be75e6cfe7357469420e99d2076f529f90fa52c6b490db4083e",
+    "docs/manuscript/07c_daif_results.md": "e7f8189c5154e04c8bdbd2e4f2926d7c6527eb265373cb803890f66e77b80a07",
+    "docs/manuscript/07d_synthetic_statistics.md": "73b7cb8ae22d831a1b9224a8b554b015273f5a9623fab173882d97c4e03ed50f",
     "docs/manuscript/08_quantum_active_inference.md": "32ea04f9b5595037266e9241b9fd911b02972f631163ab956490d8da93a43c74",
-    "docs/manuscript/08b_quantum_semantics.md": "463c309af60971dc8dcc030e5fb847b1333668967cdf936d89d928d96e37e7d2",
+    "docs/manuscript/08b_quantum_semantics.md": "ba36fb388464a5546009f0a944759d284519e63ddbe265ae345f1f9aa1344b73",
     "docs/manuscript/09_ai_implications.md": "ad0dd70fbaa861bd41486af4ce08e3d8dd9139b605b0182756bf27f33bfbbc0c",
-    "docs/manuscript/09b_cognitive_security.md": "6fb7a86da82ee8e616c14de175267eb6cc2e5c9c0b5d104d75be8453b78564bc",
+    "docs/manuscript/09b_cognitive_security.md": "1b71a377beb13844e9dd19f29ea02688a775451d64c13b9968aa54f69e80def7",
     "docs/manuscript/10_conclusion.md": "90354837978f7f740bc26f62bc1aeb52aa4aa29f02fac2332746e38ba3b33145",
-    "docs/manuscript/11_syntactic_sentence_diagrams.md": "896da38534b04f99258063c9e21be4a42f61fc35134fd8dcd00dacc32c868037",
+    "docs/manuscript/11_syntactic_sentence_diagrams.md": "7b99cd38ee72c80d56371f2e77e3b931f86dc6d98e362a81ed17f177bf448a8f",
     "docs/manuscript/11b_notation.md": "67e52652d6ce1e9e34b6e6fa570ab2817be69350075e4338315cd5b3bad1f569",
-    "docs/manuscript/11c_automated_test_inventory.md": "e5380601e2d804580e6ee6a6d59fbf11f22d50499be491e0a3e1f46c61881cbc",
-    "docs/manuscript/AGENTS.md": "4405e5e1b2aa0eaeeba282dd4cd09a0742b4697e240037560f6c64d401808cb1",
-    "docs/manuscript/README.md": "882660cd1cad4d86c0c135eb26cba7a2ffd79173e8e57552065729882c138a62",
+    "docs/manuscript/11c_automated_test_inventory.md": "bff1b5058b3a650977155637feeaecaf75b6e4373a12067c36bc54458b285a56",
+    "docs/manuscript/AGENTS.md": "557c3f813e5c798dea3a40223fae4ac48dceb469617e7f2a07424ab1ab466aca",
+    "docs/manuscript/README.md": "975300af14b0d2a043e906aaee4e6abcd41e59acbb6f720cfd02bad6afe4de17",
     "docs/manuscript/config.yaml": "27ada28fb211d2296e963f2452bbf66eefb51a246cff210ae66f664e49d2b7b0",
     "docs/manuscript/preamble.md": "0eee2a7aa9e09fdf44e75ade237189b91fd926de237da7e74a8cfa7dc1239049",
     "docs/manuscript/references.bib": "f3e25f4b2d88085976eaee35c8fb8b98a60b499b03a8aeb02ebc5b7bc40d0b3a",
-    "output/experiments/results.json": "23ec778161cc4decaaf03a7d859cadf784b85af16f4eae24abcf6a93fe17d687",
-    "output/figures/figure_registry.json": "f0f0ed7361e79c076cb6ee74286822f7b706ce131a1667582279073b5fa9e19a",
-    "output/reports/quality_receipt.json": "7d843d9d6849eee97537f3c5de1e0c12e369643bb218a2300d4a76ccdb880892"
+    "output/experiments/results.json": "cd06234afb10cd9e98e3cf78efdf2e3de498d22cd8d22fb15127b7215ed35571",
+    "output/figures/figure_registry.json": "fa33c166ee53702a8aef5162d600b1215a4b1f9a032eeb513c23b7a281f0e7cc",
+    "output/reports/quality_receipt.json": "318d19ef1479d6ab752a84185fcca0976535953529f40266f51c654913ea2ada"
   },
-  "quality_input_fingerprint": "1feb88fddc75a07f04e2f88aa51d9e4668fecdf01cbd5f10ef70db1012462b66",
+  "quality_input_fingerprint": "a339ea7fe2299e26de511e5c4d66e3d255436f7f056bd587c94e247d11a0a51c",
   "schema": "ccd-manuscript-variables-v1",
   "variables": {
     "alignment_extra_label_count": {
@@ -144,7 +144,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_covered",
         "unit": "count"
       },
-      "value": "7165"
+      "value": "7179"
     },
     "coverage_lines_total": {
       "spec": {
@@ -156,7 +156,7 @@
         "source": "src.release_validation.validate_quality_receipt -> coverage_lines_total",
         "unit": "count"
       },
-      "value": "7624"
+      "value": "7639"
     },
     "coverage_percent": {
       "spec": {
@@ -1428,7 +1428,7 @@
         "source": "src.release_validation.validate_quality_receipt -> quality_input_fingerprint[:12]",
         "unit": "text"
       },
-      "value": "1feb88fddc75"
+      "value": "a339ea7fe229"
     },
     "quality_receipt_generated_at": {
       "spec": {
@@ -1440,7 +1440,7 @@
         "source": "src.release_validation.validate_quality_receipt -> generated_at",
         "unit": "timestamp"
       },
-      "value": "2026-12-25T00:42:14.521300+00:00"
+      "value": "2026-12-31T09:18:19.735730+00:00"
     },
     "quantum_acc_probability": {
       "spec": {
@@ -1608,7 +1608,7 @@
         "source": "src.generate_manuscript_metrics._count_collected_tests",
         "unit": "count"
       },
-      "value": "1930"
+      "value": "1939"
     },
     "total_test_files": {
       "spec": {
@@ -1656,7 +1656,7 @@
         "source": "src.release_validation.validate_quality_receipt -> pytest_passed",
         "unit": "count"
       },
-      "value": "1930"
+      "value": "1939"
     },
     "total_tests_skipped": {
       "spec": {

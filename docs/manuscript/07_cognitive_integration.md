@@ -13,7 +13,7 @@ $$ {#eq:variational-bound}
 
 The identity holds with consistent support conventions. It establishes the usual bound for this fixed model; it does not imply that free energies computed under different incoming priors and observations must decrease. Zero-probability terms are masked rather than evaluated as $0\log0$.
 
-![Synthetic filtering over candidate alignment-frame labels. Likelihood vectors are hand-selected; the plot demonstrates the supplied update rule rather than an empirically inferred change in a language's alignment.](output/figures/active_inference_belief.png){#fig:active-inference-belief}
+![Synthetic filtering over candidate alignment-frame labels. Likelihood vectors are hand-selected; the plot demonstrates the supplied update rule rather than an empirically inferred change in a language's alignment.](../../output/figures/active_inference_belief.png){#fig:active-inference-belief}
 
 `sequential_belief_update()` consumes each supplied likelihood once. `distributional_case_assignment()` repeatedly consumes the same likelihood, optionally with a Markov prediction step; its iteration parameter is therefore an evidence-repetition choice, not just an optimizer budget. A single categorical belief indexes the candidates declared by the caller. It cannot simultaneously stand for every noun's case, the whole parse tree, and an alignment system without an explicit joint model.
 

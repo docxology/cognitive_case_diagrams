@@ -377,3 +377,68 @@ def test_alt_text_literal_is_caught_by_scanner_after_manifest_rebind(
 def test_no_chapters_is_not_success(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="No numbered"):
         validate_project(tmp_path)
+
+
+def test_chapter_relative_figure_matches_registry_in_both_locations(tmp_path: Path) -> None:
+    from fixtures_manuscript import build_canonical_gate_tree
+
+    target = "../../output/figures/a.png"
+    root = build_canonical_gate_tree(tmp_path / "project", figure_target=target)
+    for folder in ("docs/manuscript", "output/manuscript"):
+        chapter = root / folder / "01_a.md"
+        assert f"]({target})" in chapter.read_text()
+        assert (chapter.parent / target).samefile(root / "output/figures/a.png")
+    assert validate_project(root)["figures"] == 1
+    assert validate_project(root, require_local_receipt=False)["figures"] == 1
+
+
+@pytest.mark.parametrize(
+    "target",
+    [
+        "absolute",
+        "../../../output/figures/a.png",
+        "../../output/figures/../figures/a.png",
+        "output/figures/../../output/figures/a.png",
+    ],
+)
+def test_chapter_relative_figure_rejects_unsafe_paths(tmp_path: Path, target: str) -> None:
+    from fixtures_manuscript import build_canonical_gate_tree
+
+    root = tmp_path / "project"
+    if target == "absolute":
+        target = str(root / "output/figures/a.png")
+    build_canonical_gate_tree(root, figure_target=target)
+    with pytest.raises(ValueError, match="Invalid figure path"):
+        validate_project(root)
+
+
+@pytest.mark.parametrize("alias", ["file", "directory"])
+def test_chapter_relative_figure_rejects_symlinks(tmp_path: Path, alias: str) -> None:
+    from fixtures_manuscript import build_canonical_gate_tree
+
+    root = build_canonical_gate_tree(
+        tmp_path / "project", figure_target="../../output/figures/a.png"
+    )
+    target = root / "output/figures"
+    if alias == "file":
+        target = target / "a.png"
+    actual = target.rename(target.with_name("original"))
+    target.symlink_to(actual, target_is_directory=alias == "directory")
+    with pytest.raises(ValueError, match="Linked figure path"):
+        validate_project(root, require_local_receipt=False)
+
+
+def test_chapter_relative_figure_links_resolve_in_authored_chapters() -> None:
+    from src.project_validation import FIGURE
+
+    docs = _PROJECT_ROOT / "docs/manuscript"
+    figures = _PROJECT_ROOT / "output/figures"
+    registry = json.loads((figures / "figure_registry.json").read_text())
+    registered = {item["label"]: item["path"] for item in registry}
+    observed = set()
+    for chapter in sorted(docs.glob("[0-9]*.md")):
+        for _, target, label in FIGURE.findall(chapter.read_text()):
+            assert target.startswith("../../output/figures/")
+            assert (chapter.parent / target).samefile(_PROJECT_ROOT / registered[label])
+            observed.add(label)
+    assert observed == set(registered)

@@ -25,8 +25,9 @@ synthetic inputs and fixed seeds. The diagram index ties each reference to
 the plot and the corresponding authored alt text. The artifact validator checks
 hydration, figure files, bibliography, labels, and checksums. The quality
 fingerprint includes documentation files, so regenerate the receipt for the
-exact checkout. The authored manuscript uses project-root figure paths and
-variables. Check them after hydration and alongside the [figure index](manuscript_figure_index.md).
+exact checkout. The authored and hydrated chapters use
+`../../output/figures/<filename>`. Check the links in both locations against
+the project-relative paths in the [figure index](manuscript_figure_index.md).
 
 ## Render with pinned Template
 

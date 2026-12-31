@@ -15,6 +15,26 @@ from src.release_metadata import (
 )
 
 
+def test_changelog_distinguishes_released_and_unreleased_changes() -> None:
+    root = Path(__file__).resolve().parents[1]
+    citation = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    sections = changelog.split("\n## ")[1:]
+    assert sections[0].splitlines()[0] == "[Unreleased]"
+    if citation["version"] == "2.7.0":
+        assert str(citation["date-released"]) == "2026-09-15"
+
+    entries = [section for section in sections if section.startswith("[2.7.0] ")]
+    assert len(entries) == 1
+    notes = (root / "docs/releases/v2.7.0.md").read_text(encoding="utf-8")
+    assert entries[0].startswith("[2.7.0] - 2026-09-15\n")
+    assert notes.startswith("# v2.7.0 — 2026-09-15\n")
+    for historical in (entries[0], notes):
+        assert "claim aggregation and localization" in historical
+        assert "public-repository standard" not in historical
+        assert "compliance profile" not in historical
+
+
 @pytest.fixture
 def metadata_tree(tmp_path: Path) -> Path:
     (tmp_path / "docs/manuscript").mkdir(parents=True)

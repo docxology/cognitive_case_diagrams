@@ -156,6 +156,34 @@ def _validate_manifest_bindings(root: Path, metrics: dict, fingerprint: str) -> 
         raise StaleEvidenceError('Manuscript variable manifest values are stale')
 
 
+def _figure_path(root: Path, relative: str) -> Path:
+    """Accept chapter links and the legacy project-relative registry spelling.
+
+    Both docs/manuscript and output/manuscript are two levels below the
+    project root. Strip only that exact prefix, never arbitrary traversal.
+    """
+    canonical = relative.removeprefix("../../")
+    parts = canonical.split("/")
+    if (
+        not canonical.startswith("output/figures/")
+        or "\\" in relative
+        or any(part in ("", ".", "..") for part in parts)
+    ):
+        raise ValueError(f"Invalid figure path: {relative}")
+    image = root
+    for component in parts:
+        image = image / component
+        if image.is_symlink():
+            raise ValueError(f"Linked figure path: {relative}")
+    if not image.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f"Figure escapes project: {relative}")
+    if relative != canonical:
+        for directory in ("docs/manuscript", "output/manuscript"):
+            if (root / directory / relative).resolve() != image.resolve():
+                raise ValueError(f"Invalid figure path: {relative}")
+    return image
+
+
 def validate_project(root: Path, *, require_local_receipt: bool = True) -> dict:
     """Raise ValueError on missing, stale, malformed, or unresolved artifacts.
 
@@ -229,9 +257,7 @@ def validate_project(root: Path, *, require_local_receipt: bool = True) -> dict:
     for caption, relative, label in figures:
         if not caption.strip():
             raise ValueError(f'Empty figure caption: {label}')
-        image = root / relative
-        if not image.resolve().is_relative_to(root.resolve()):
-            raise ValueError(f'Figure escapes project: {relative}')
+        image = _figure_path(root, relative)
         if not image.is_file():
             raise ValueError(f'Missing figure: {relative}')
         entry = registry.get(image.name)
@@ -243,7 +269,7 @@ def validate_project(root: Path, *, require_local_receipt: bool = True) -> dict:
             raise StaleEvidenceError(f'Missing figure generation environment fingerprint: {relative}')
         if require_local_receipt and entry['environment_fingerprint'] != environment_fingerprint():
             raise StaleEvidenceError(f'Stale figure generation environment: {relative}')
-        if Path(entry.get('path', '')).is_absolute() or (root / entry.get('path', '')).resolve() != image.resolve():
+        if entry.get('path') != image.relative_to(root).as_posix():
             raise ValueError(f'Figure registry path mismatch: {relative}')
         alt = entry.get('alt_text')
         if not isinstance(alt, str) or not alt.strip():

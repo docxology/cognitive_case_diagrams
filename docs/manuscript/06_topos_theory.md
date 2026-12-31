@@ -10,7 +10,7 @@ This is stronger than similar vocabulary or matching counts [@caramello2018theor
 
 `compare_theory_presentations()` compares those statistics. The deprecated `check_morita_equivalence()` retains the same profile-comparison result with a warning; its Boolean must not be interpreted as Morita equivalence. `bridge_transfer()` reports `morita_equivalent=None` and `transfer_possible=False` because no equivalence witness is supplied, even when profiles match.
 
-![Schematic alignment mapping. A map between selected role labels illustrates a candidate correspondence; it does not construct a geometric morphism or a topos-theoretic bridge.](output/figures/functor_alignment.png){#fig:functor-alignment}
+![Schematic alignment mapping. A map between selected role labels illustrates a candidate correspondence; it does not construct a geometric morphism or a topos-theoretic bridge.](../../output/figures/functor_alignment.png){#fig:functor-alignment}
 
 ## What a bridge would require {#sec:morita-two-object}
 

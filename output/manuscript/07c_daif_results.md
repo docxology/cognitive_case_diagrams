@@ -53,9 +53,9 @@ There is only one categorical distribution $q$, and $\widehat f_a$ is a normaliz
 
 `expected_information_gain()` returns each observation's contribution $p(o)D_{\mathrm{KL}}(q(\cdot\mid o)\Vert q)$. Its sum is mutual information only if the supplied likelihood columns sum to one across a complete observation alphabet. An arbitrary list of candidate likelihood vectors is not automatically such an alphabet.
 
-![Computed per-update free energy and its KL/data-fit decomposition for synthetic repeated-observation filtering. Each evidence vector is used for up to 3 updates before the next vector. There is no fitted convergence envelope or fixed-objective convergence claim.](output/figures/daif_free_energy_convergence.png){#fig:daif-free-energy}
+![Computed per-update free energy and its KL/data-fit decomposition for synthetic repeated-observation filtering. Each evidence vector is used for up to 3 updates before the next vector. There is no fitted convergence envelope or fixed-objective convergence claim.](../../output/figures/daif_free_energy_convergence.png){#fig:daif-free-energy}
 
-![A separate sequence consumes 6 hand-selected likelihood vectors once each. Panels show probabilities, entropy, and total variation between adjacent posteriors for one latent role. The first displayed change is a zero placeholder; it is not a measured change from an omitted prior. No percentile bands or token-specific parses are inferred.](output/figures/daif_belief_trajectory.png){#fig:daif-belief-trajectory}
+![A separate sequence consumes 6 hand-selected likelihood vectors once each. Panels show probabilities, entropy, and total variation between adjacent posteriors for one latent role. The first displayed change is a zero placeholder; it is not a measured change from an omitted prior. No percentile bands or token-specific parses are inferred.](../../output/figures/daif_belief_trajectory.png){#fig:daif-belief-trajectory}
 
 ## Caller-defined policy scores {#sec:daif-policy}
 
@@ -69,7 +69,7 @@ The scalar error is the distributional prediction error (DPE), weighted surprisa
 
 The N400-inspired proxy is $-s\lambda|m-m_0|$. The P600-inspired proxy is $s k\max(0,\lambda_{\mathrm{post}}-\lambda_{\mathrm{prior}})\mathrm{DPE}$. Severity $s$, scaling $k$, and precision values are caller inputs. The waveform utility places these amplitudes in Gaussian templates with specified millisecond centers and widths. Millisecond timing labels do not calibrate amplitude to microvolts; compatibility fields ending in `_uV` still contain uncalibrated values.
 
-![Synthetic prediction-error and amplitude proxies across role labels. Hand-selected weights, beliefs, and severity values determine the outputs. Amplitudes are model units; no EEG dataset, empirical error bars, or comparison with literature microvolt ranges is shown.](output/figures/daif_erp_predictions.png){#fig:daif-erp-predictions}
+![Synthetic prediction-error and amplitude proxies across role labels. Hand-selected weights, beliefs, and severity values determine the outputs. Amplitudes are model units; no EEG dataset, empirical error bars, or comparison with literature microvolt ranges is shown.](../../output/figures/daif_erp_predictions.png){#fig:daif-erp-predictions}
 
 ## Metrics and reconstruction conventions {#sec:daif-metrics}
 

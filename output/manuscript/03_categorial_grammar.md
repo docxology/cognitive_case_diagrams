@@ -20,14 +20,14 @@ diagram = words >> (Cup(n, n.r) @ Id(s) @ Cup(n.l, n))
 assert diagram.cod == s
 ```
 
-![Native rendering of the transitive example. Case colors are supplied metadata; the drawing is a schematic companion to the executable DisCoPy construction.](output/figures/string_diagram_discocat.png){#fig:native-discocat}
+![Native rendering of the transitive example. Case colors are supplied metadata; the drawing is a schematic companion to the executable DisCoPy construction.](../../output/figures/string_diagram_discocat.png){#fig:native-discocat}
 
-![Intransitive, transitive, and passive examples with explicitly assigned lexical types. Cup counts describe these constructions rather than a universal complexity scale for voice.](output/figures/discopy_sentence_progression.png){#fig:string-diagram}
+![Intransitive, transitive, and passive examples with explicitly assigned lexical types. Cup counts describe these constructions rather than a universal complexity scale for voice.](../../output/figures/discopy_sentence_progression.png){#fig:string-diagram}
 
-![Lexical substitutions in a shared normalized diagram template. Language labels do not imply that the displayed order is each language's surface order or that the code implements those languages' grammars.](output/figures/discopy_multilingual.png){#fig:multilingual-isomorphism}
+![Lexical substitutions in a shared normalized diagram template. Language labels do not imply that the displayed order is each language's surface order or that the code implements those languages' grammars.](../../output/figures/discopy_multilingual.png){#fig:multilingual-isomorphism}
 
 String diagrams represent equations within a specified categorical calculus. A drawing is a proof only when the allowed rewrites and interpretation have been established. Visual similarity alone does not prove a linguistic universal, semantic equivalence, or independence from word order.
 
-![A larger executable DisCoPy example using assigned modifier and argument types. Successful contraction checks the supplied type sequence.](output/figures/discopy_transitive.png){#fig:discopy-transitive}
+![A larger executable DisCoPy example using assigned modifier and argument types. Successful contraction checks the supplied type sequence.](../../output/figures/discopy_transitive.png){#fig:discopy-transitive}
 
-![Pedagogical unpacking of the transitive reduction: lexical types, juxtaposition, cup contraction, and the remaining sentence output. The reduced output type is $s$; the semantic sentence morphism is not thereby erased.](output/figures/pregroup_reduction_unpacking.png){#fig:pregroup-unpacking}
+![Pedagogical unpacking of the transitive reduction: lexical types, juxtaposition, cup contraction, and the remaining sentence output. The reduced output type is $s$; the semantic sentence morphism is not thereby erased.](../../output/figures/pregroup_reduction_unpacking.png){#fig:pregroup-unpacking}

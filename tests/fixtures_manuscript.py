@@ -111,11 +111,13 @@ def _write_experiment_results(root: Path) -> dict:
     return results
 
 
-def build_canonical_gate_tree(target: Path) -> Path:
+def build_canonical_gate_tree(
+    target: Path, *, figure_target: str = "output/figures/a.png"
+) -> Path:
     """Assemble a fully valid project tree that passes validate_project."""
     source = target / "docs" / "manuscript"
     source.mkdir(parents=True)
-    (source / "01_a.md").write_text(_CHAPTER)
+    (source / "01_a.md").write_text(_CHAPTER.replace("output/figures/a.png", figure_target))
     (source / "references.bib").write_text(_BIB)
     (source / "config.yaml").write_text(_CONFIG_YAML)
     (source / "preamble.md").write_text("")

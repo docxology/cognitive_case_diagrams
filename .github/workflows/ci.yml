@@ -31,7 +31,7 @@ jobs:
       - name: Reject stale committed derived evidence before regeneration
         if: matrix.python-version == '3.12'
         run: uv run --frozen python scripts/validate_project.py --bindings-only
-      - name: Run lint, types, real method and MCP tests with coverage
+      - name: Run Ruff, mypy and pytest with coverage for method and MCP tests
         run: uv run --frozen python scripts/quality_gate.py --coverage
       - name: Build the installable software
         run: uv build --no-sources

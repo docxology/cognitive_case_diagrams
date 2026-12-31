@@ -10,7 +10,7 @@ The inequality follows the order convention used here. Symmetry is optional. Nor
 
 The standard 8-role matrix in `src/enriched_cat/enriched.py` is hand-selected and fails some composition inequalities. For example, its NOM-to-DAT value is 0.45, whereas the NOM-to-ACC-to-DAT product is 0.85 × 0.55 = 0.4675. The failure is retained as a useful counterexample; the matrix is not described as an English estimate or a valid enriched category merely because its entries lie in $[0,1]$.
 
-![Synthetic candidate similarity matrix. Read entries as selected numerical examples. The raw matrix fails composition closure; neither its colors nor its linguistic labels provide empirical provenance.](output/figures/enriched_hom_matrix.png){#fig:enriched-heatmap}
+![Synthetic candidate similarity matrix. Read entries as selected numerical examples. The raw matrix fails composition closure; neither its colors nor its linguistic labels provide empirical provenance.](../../output/figures/enriched_hom_matrix.png){#fig:enriched-heatmap}
 
 `composition_closure()` computes the maximum path product using a Floyd–Warshall update $Z_{ik}\leftarrow\max(Z_{ik},Z_{ij}Z_{jk})$. It returns a new matrix and leaves the raw input intact. With entries at most one and unit diagonals, cycles cannot improve a path product beyond a cycle-free representative. The resulting finite closure satisfies the multiplicative path inequalities up to the stated numerical tolerance.
 
